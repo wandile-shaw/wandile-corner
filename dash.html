@@ -63,9 +63,9 @@ var dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
 function cname(c){if(!c||c==='XX')return'Unknown';if(c==='T1')return'Tor network';try{return dn?dn.of(c):c}catch(e){return c}}
 function flag(c){if(!/^[A-Z]{2}$/.test(c||'')||c==='XX')return'\uD83C\uDF0D';return String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1))}
 var PAGE={home:'Internet Corner',eclipse:'Eclipse front page'};
-function pname(p){return PAGE[p]||(/^ep\d+$/.test(p)?'V1 \u00b7 Part '+p.slice(2):p)}
+function pname(p){return PAGE[p]||(/^ep\d+$/.test(p)?(p==='ep0'?'Front matter':p==='ep17'?'Back matter':'Chapter '+p.slice(2)):p)}
 var TAP={ig:'Instagram',tiktok:'TikTok',shein:'Shein group',eclipse:'Eclipse card',mail:'Email',logo:'Logo (easter egg)'};
-function tname(k){var m=/^ep(\d+)(c(\d+)|cp|done)$/.exec(k);if(!m)return TAP[k]||k;var h='Part '+m[1]+' \u00b7 ';if(m[2]==='done')return h+'finished';if(m[2]==='cp')return h+'after the credits';return h+(m[3]==='0'?'cold open':'chapter '+m[3])}
+function tname(k){var m=/^ep(\d+)(c(\d+)|cp|done)$/.exec(k);if(!m)return TAP[k]||k;var h='Chapter '+m[1]+' \u00b7 ';if(m[2]==='done')return h+'finished';if(m[2]==='cp')return h+'after the credits';return h+(m[3]==='0'?'cold open':'chapter '+m[3])}
 function bars(list,nameFn,valFn,unit){
   if(!list.length)return'<p class="none">Nothing yet.</p>';
   var max=Math.max.apply(null,list.map(valFn))||1;

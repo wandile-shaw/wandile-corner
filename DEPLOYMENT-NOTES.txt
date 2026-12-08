@@ -1,0 +1,12 @@
+INTERNET CORNER + ECLIPSE DEPLOYMENT
+
+Upload the contents of this folder to the root of the same Cloudflare Pages/Workers static site.
+- /index.html remains Internet Corner (main homepage).
+- /eclipse/index.html is the redesigned ECLIPSE experience.
+- All supplied ECLIPSE chapters and artwork are in /eclipse/.
+
+TRAILER REQUIRED:
+The supplied ZIP did not include a trailer video. When the final trailer export is ready, place it at /eclipse/trailer.mp4. The ECLIPSE homepage already contains the video-preview integration; until that file is added, it safely keeps the cover artwork visible and indicates that the trailer asset is still needed.
+
+PRESERVATION:
+Original Internet Corner files, ECLIPSE chapter HTML, chapter artwork, reader iframe, reading settings and existing reader scripts are retained.
