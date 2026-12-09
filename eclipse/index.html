@@ -786,14 +786,22 @@ else{prompt('Copy this link',url)}
  function stopAllPlayback(){clearTimeout(previewTimer);video.pause();full.pause();hero.classList.remove('video-on');try{video.currentTime=0}catch(e){}}
  function playPreview(){if(!trailerReady||modal.classList.contains('open')||document.visibilityState!=='visible')return;hero.classList.add('video-on');video.muted=!previewSound;video.controls=false;try{video.currentTime=0}catch(e){}video.play().catch(()=>hero.classList.remove('video-on'));clearTimeout(previewTimer);previewTimer=setTimeout(()=>{stopPreview();if(document.visibilityState==='visible')setTimeout(playPreview,5000)},12000)}
  previewVolume.addEventListener('click',()=>{setPreviewSound(!previewSound);if(hero.classList.contains('video-on'))video.muted=!previewSound});
+ const heroMedia=document.querySelector('.hero-media');if(heroMedia){heroMedia.style.cursor='pointer';heroMedia.addEventListener('click',e=>{if(e.target.closest('#previewVolume'))return;openTrailer()});}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')stopAllPlayback()});
  window.addEventListener('pagehide',stopAllPlayback);
  window.addEventListener('blur',()=>{if(!modal.classList.contains('open'))stopAllPlayback()});
- function openTrailer(){if(!trailerReady){document.getElementById('previewHint').textContent='Add the separate trailer file as /eclipse/trailer.mp4 to activate playback.';return}stopPreview();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.currentTime=0;full.muted=false;full.play().catch(()=>{});}
- function closeTrailer(){stopAllPlayback();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ function openTrailer(){if(!trailerReady){document.getElementById('previewHint').textContent='Add the separate trailer file as /eclipse/trailer.mp4 to activate playback.';return}stopPreview();modal.classList.add('open');modal.classList.remove('controls-hidden');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.currentTime=0;full.muted=false;full.play().catch(()=>{});if(window.innerWidth<=700&&modal.requestFullscreen){modal.requestFullscreen().catch(()=>{});} }
+ function closeTrailer(){stopAllPlayback();modal.classList.remove('open','controls-hidden');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}}
  document.getElementById('watchTrailer').addEventListener('click',openTrailer);document.getElementById('closeTrailer').addEventListener('click',closeTrailer);
  modal.addEventListener('click',e=>{if(e.target===modal)closeTrailer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeTrailer()});
- full.addEventListener('click',()=>{if(full.paused)full.play().catch(()=>{});else full.pause()});
+ // Tapping the video area toggles the overlay controls, like a streaming player.
+ let controlsTimer=null;const controlLayers=()=>modal.querySelectorAll('.player-top,.player-center,.player-bottom');
+ function showControls(){modal.classList.remove('controls-hidden');clearTimeout(controlsTimer);if(!full.paused)controlsTimer=setTimeout(()=>modal.classList.add('controls-hidden'),2600)}
+ modal.addEventListener('pointermove',showControls,{passive:true});
+ modal.addEventListener('touchstart',showControls,{passive:true});
+ full.addEventListener('click',e=>{e.stopPropagation();if(modal.classList.contains('controls-hidden'))showControls();else{clearTimeout(controlsTimer);modal.classList.add('controls-hidden');}});
+ full.addEventListener('play',showControls);full.addEventListener('pause',()=>{clearTimeout(controlsTimer);modal.classList.remove('controls-hidden')});
+ modal.addEventListener('click',e=>{if(e.target===modal||e.target===full){if(modal.classList.contains('controls-hidden'))showControls();else{clearTimeout(controlsTimer);modal.classList.add('controls-hidden')}}});
  full.addEventListener('play',()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});
  full.addEventListener('pause',()=>{try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}});
  setupTrailer();
@@ -852,6 +860,13 @@ else{prompt('Copy this link',url)}
 })();
 </script>
 
+
+<style id="trailer-auto-hide-and-preview-click">
+.trailer-modal .player-top,.trailer-modal .player-center,.trailer-modal .player-bottom{opacity:1;visibility:visible;transition:opacity .22s ease,visibility .22s ease}
+.trailer-modal.controls-hidden .player-top,.trailer-modal.controls-hidden .player-center,.trailer-modal.controls-hidden .player-bottom{opacity:0;visibility:hidden;pointer-events:none}
+.hero-media{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-media .heroart,.hero-media .herovideo{cursor:pointer}
+</style>
 </body></html>
 \n<style id="immersiveTrailerPlayer">
 /* Immersive, mobile-first trailer player inspired by native full-screen video playback */
