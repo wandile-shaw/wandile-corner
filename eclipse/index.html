@@ -432,6 +432,23 @@ body:after{
 .nav-lights i:nth-child(odd){animation:bulbTwinkle 2.8s ease-in-out infinite}
 .nav-lights i:nth-child(even){animation:bulbTwinkle 3.4s ease-in-out infinite .8s}
 
+
+/* Prevent the document itself from drifting horizontally on mobile. */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important;overscroll-behavior-x:none}
+body{position:relative}
+#home,main,footer,.sitebar{max-width:100%;min-width:0;overflow-x:clip}
+img,video,svg{max-width:100%}
+.herocopy,.featureblock,.shelf-section,.specials-card{min-width:0}
+@supports not (overflow:clip){#home,main,footer,.sitebar{overflow-x:hidden}}
+
+
+.preview-volume .speaker-icon{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.preview-volume .sound-wave{display:block;opacity:1}
+.preview-volume .mute-slash{display:none}
+.preview-volume:not(.sound-on) .sound-wave{display:none}
+.preview-volume:not(.sound-on) .mute-slash{display:block;stroke:#fff;stroke-width:2.4}
+.preview-volume.sound-on .mute-slash{display:none}
+
 </style></head><body>
 <canvas id="rain"></canvas>
 <header class="sitebar" aria-label="ECLIPSE navigation">
@@ -455,7 +472,7 @@ body:after{
     <img class="heroart" src="christmas-hero.webp" alt="Eclipse overlooking snowy Blackthorne City at Christmas">
     <video class="herovideo" id="heroVideo" muted playsinline preload="none" poster="christmas-hero.webp" aria-label="ECLIPSE trailer preview"></video>
     <button class="preview-volume" id="previewVolume" type="button" aria-label="Turn preview sound on" aria-pressed="false">
-      <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+      <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/><path class="mute-slash" d="M4 4l16 16"/></svg>
     </button>
   </div>
   <div class="heroshade"></div>
@@ -763,13 +780,17 @@ else{prompt('Copy this link',url)}
  const video=document.getElementById('heroVideo'),hero=document.querySelector('.streamhero'),previewVolume=document.getElementById('previewVolume');
  const modal=document.getElementById('trailerModal'),full=document.getElementById('fullTrailer');let trailerReady=false,previewTimer=null,previewSound=false;
  const trailerSrc='trailer.mp4';
- function setPreviewSound(on){previewSound=!!on;video.muted=!previewSound;previewVolume.classList.toggle('sound-on',previewSound);previewVolume.setAttribute('aria-label',previewSound?'Mute preview':'Turn preview sound on');previewVolume.setAttribute('aria-pressed',String(previewSound));}
- function setupTrailer(){video.src=trailerSrc;full.src=trailerSrc;video.load();video.addEventListener('loadeddata',()=>{trailerReady=true;setPreviewSound(false);video.controls=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(playPreview,5000)}, {once:true});video.addEventListener('error',()=>{trailerReady=false;document.getElementById('previewHint').textContent='Trailer preview will appear when the separate video is added.'},{once:true});}
+ function setPreviewSound(on){previewSound=!!on;video.muted=!previewSound;previewVolume.classList.toggle('sound-on',previewSound);previewVolume.setAttribute('aria-label',previewSound?'Mute preview':'Unmute preview');previewVolume.setAttribute('aria-pressed',String(previewSound));}
+ function setupTrailer(){video.src=trailerSrc;full.src=trailerSrc;video.load();video.addEventListener('loadeddata',()=>{trailerReady=true;setPreviewSound(false);video.controls=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches && document.visibilityState==='visible')setTimeout(playPreview,5000)}, {once:true});video.addEventListener('error',()=>{trailerReady=false;document.getElementById('previewHint').textContent='Trailer preview will appear when the separate video is added.'},{once:true});}
  function stopPreview(){clearTimeout(previewTimer);hero.classList.remove('video-on');video.pause();try{video.currentTime=0}catch(e){}}
- function playPreview(){if(!trailerReady||modal.classList.contains('open'))return;hero.classList.add('video-on');video.muted=!previewSound;video.controls=false;try{video.currentTime=0}catch(e){}video.play().catch(()=>hero.classList.remove('video-on'));clearTimeout(previewTimer);previewTimer=setTimeout(()=>{stopPreview();setTimeout(playPreview,5000)},12000)}
+ function stopAllPlayback(){clearTimeout(previewTimer);video.pause();full.pause();hero.classList.remove('video-on');try{video.currentTime=0}catch(e){}}
+ function playPreview(){if(!trailerReady||modal.classList.contains('open')||document.visibilityState!=='visible')return;hero.classList.add('video-on');video.muted=!previewSound;video.controls=false;try{video.currentTime=0}catch(e){}video.play().catch(()=>hero.classList.remove('video-on'));clearTimeout(previewTimer);previewTimer=setTimeout(()=>{stopPreview();if(document.visibilityState==='visible')setTimeout(playPreview,5000)},12000)}
  previewVolume.addEventListener('click',()=>{setPreviewSound(!previewSound);if(hero.classList.contains('video-on'))video.muted=!previewSound});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')stopAllPlayback()});
+ window.addEventListener('pagehide',stopAllPlayback);
+ window.addEventListener('blur',()=>{if(!modal.classList.contains('open'))stopAllPlayback()});
  function openTrailer(){if(!trailerReady){document.getElementById('previewHint').textContent='Add the separate trailer file as /eclipse/trailer.mp4 to activate playback.';return}stopPreview();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.currentTime=0;full.muted=false;full.play().catch(()=>{});}
- function closeTrailer(){full.pause();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(playPreview,5000)}
+ function closeTrailer(){stopAllPlayback();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  document.getElementById('watchTrailer').addEventListener('click',openTrailer);document.getElementById('closeTrailer').addEventListener('click',closeTrailer);
  modal.addEventListener('click',e=>{if(e.target===modal)closeTrailer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeTrailer()});
  full.addEventListener('click',()=>{if(full.paused)full.play().catch(()=>{});else full.pause()});
