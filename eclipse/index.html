@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
-<title>ECLIPSE | An illustrated novel by Wandile Shaw</title>
+<title>ECLIPSE | The Universe — Christmas Season</title>
 <link rel="canonical" href="https://wandile-corner.wandile-shaw.workers.dev/eclipse/">
 <meta property="og:title" content="ECLIPSE: an illustrated novel by Wandile Shaw">
-<meta property="og:description" content="The complete illustrated novel, 16 chapters, free to read online.">
+<meta property="og:description" content="Explore the ECLIPSE universe: books, films and special editions.">
 <meta property="og:image" content="https://wandile-corner.wandile-shaw.workers.dev/eclipse/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="ECLIPSE is an illustrated novel by Wandile Shaw. Read all 16 chapters free online.">
+<meta name="description" content="Explore the ECLIPSE universe: books, films and special editions by Wandile Shaw.">
 <style>
 :root{--bg:#080b12;--ink:#f4f7ff;--mute:#9aa8c0;--acc:#2684ff;--card:#101722;--line:#26384f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
@@ -156,7 +156,7 @@ main{max-width:1180px;padding:30px clamp(16px,4vw,48px) 42px}
 .booktile .tileicon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:14px;background:rgba(67,145,255,.16);border:1px solid rgba(112,177,255,.25);font-size:21px;color:#9bcaff}
 .booktile strong{display:block;font-size:14px}.booktile small{display:block;color:#9aaec8;font-size:11px;margin-top:4px}
 .aboutblock{padding:20px;border-radius:18px;background:linear-gradient(135deg,rgba(19,34,54,.72),rgba(10,16,26,.72));border:1px solid var(--glass-line)}
-.preview-volume .volume-waves{display:none}.preview-volume{position:absolute;z-index:4;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(220,235,255,.35);background:rgba(5,12,22,.62);color:#fff;font-size:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer}
+.preview-volume{position:absolute;z-index:4;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(220,235,255,.35);background:rgba(5,12,22,.62);color:#fff;font-size:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:pointer}
 .trailer-modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(1,4,10,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .trailer-modal.open{display:flex}.trailer-dialog{position:relative;width:min(1100px,100%);background:#03060c;border:1px solid rgba(145,190,255,.24);border-radius:20px;overflow:hidden;box-shadow:0 30px 100px #000}
 .trailer-dialog video{display:block;width:100%;height:auto;max-height:82vh;aspect-ratio:16/9;object-fit:contain;background:#000}
@@ -217,40 +217,380 @@ main{max-width:1180px;padding:30px clamp(16px,4vw,48px) 42px}
 }
 @media(orientation:landscape) and (max-height:600px){.trailer-dialog video{width:100vw;height:100dvh;object-fit:contain}}
 
+
+/* Christmas streaming homepage — approved layout */
+:root{--bg:#070c16;--ink:#f4f7ff;--mute:#a8b8d0;--acc:#3698ff;--card:#122139;--line:rgba(150,190,245,.22);--glass-line:rgba(164,202,255,.2)}
+body{background:radial-gradient(ellipse at 50% -15%,#12243e 0%,#070c16 48%);padding-bottom:env(safe-area-inset-bottom,0)}
+#rain{opacity:.45}
+.sitebar{height:66px;padding:0 clamp(18px,4vw,52px);background:rgba(5,10,19,.84);border-bottom:1px solid rgba(170,205,255,.14)}
+.brand{font:700 29px Georgia,serif;letter-spacing:.055em}
+.desktopnav{display:none}
+.baractions{gap:7px}
+.navicon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+.navicon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.streamhero{margin:18px clamp(14px,3vw,38px) 0;border:1px solid rgba(150,195,255,.23);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;height:auto;max-height:none;min-height:0;background:linear-gradient(145deg,rgba(19,35,58,.9),rgba(7,13,23,.95));box-shadow:0 24px 70px rgba(0,0,0,.38),0 0 38px rgba(44,130,255,.08)}
+.streamhero .hero-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#050a13}
+.streamhero .heroart{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 38%;border-radius:0;box-shadow:none;animation:none!important;transform:none!important}
+.streamhero .herovideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.streamhero.video-on .herovideo{opacity:1}
+.streamhero.video-on .heroart{opacity:0}
+.streamhero .heroshade{display:none}
+.preview-volume{top:14px;right:14px;bottom:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(5,12,22,.7);border:1px solid rgba(220,235,255,.42)}
+.preview-volume svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.preview-volume .sound-wave{opacity:1}
+.brand-lockup{display:flex;align-items:center;gap:10px;position:relative}
+.eyebrow{margin:0;color:#8fc0ff;font-size:11px;letter-spacing:.28em}
+.santa-hat{position:absolute;right:calc(100% - 3px);top:-30px;font-size:30px;transform:rotate(-18deg);filter:drop-shadow(0 3px 5px #000)}
+.herocopy{position:relative;width:100%;padding:24px clamp(20px,4vw,42px) 25px;background:linear-gradient(145deg,rgba(20,38,62,.92),rgba(8,15,26,.96))}
+.herocopy h1{font:700 clamp(42px,8vw,72px)/1 Georgia,serif;letter-spacing:.07em;text-indent:0;color:#fff;background:none;filter:none;animation:none;margin-top:8px}
+.universe-label{font-size:11px;color:#8fc0ff;letter-spacing:.22em;font-weight:800;margin-top:5px}
+.genre{font-size:11px;letter-spacing:.18em;color:#fff;margin:13px 0}
+.genre span{color:#348fff;padding:0 5px}
+.tagline{font:17px/1.55 Georgia,serif;color:#e4eaf3;max-width:760px}
+.herobuttons{display:flex;flex-wrap:nowrap;gap:12px;margin-top:22px}
+.primarybtn,.secondarybtn{flex:1;min-width:0;min-height:52px;padding:0 15px;border-radius:999px;font:700 14px system-ui;white-space:nowrap}
+.primarybtn{background:#fff;color:#080b12;border:1px solid #fff}
+.secondarybtn{background:rgba(8,15,27,.5);color:#fff;border:1px solid rgba(190,215,250,.48)}
+.previewhint{font-size:11px;color:#b7c4d7;margin-top:14px;letter-spacing:.08em}
+main{max-width:1180px;padding:26px clamp(16px,4vw,48px) 42px}
+.featureblock{margin:0 0 27px}
+.featureblock h2,.section-heading h2{margin:0 0 13px;color:#f4f7ff;font-size:clamp(19px,3vw,24px);font-weight:750;letter-spacing:0;text-transform:none}
+.recent-progress{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:12px;align-items:stretch}
+.recentcard,.progresscard{background:linear-gradient(135deg,rgba(24,43,68,.86),rgba(12,19,31,.9));border:1px solid var(--glass-line);border-radius:19px;box-shadow:0 14px 38px rgba(0,0,0,.24);padding:14px}
+.recentcard img{width:112px;height:82px;object-fit:cover;border-radius:10px}
+.recentcard span{gap:5px}
+.recentcard b,.progresscard b{font-size:17px}
+.recentcard small,.progresscard small{font-size:12px;line-height:1.45}
+.recentcard .progress-caption{color:#8fc0ff;margin-top:0}
+.progresscard{min-height:100%;align-content:center;grid-template-columns:1fr auto}
+.progressline{height:6px;background:#2b3c52}
+.progressline em{background:#3698ff}
+.shelf-section{margin:0 0 30px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.section-heading h2{margin:0}
+.textlink{margin:0;color:#8fc0ff;font-weight:650}
+.textlink span{font-size:16px}
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.poster-card{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:0;overflow:hidden;text-align:left;color:#fff;background:linear-gradient(145deg,rgba(23,42,67,.9),rgba(10,18,30,.96));border:1px solid var(--glass-line);border-radius:18px;box-shadow:0 14px 38px rgba(0,0,0,.24);text-decoration:none;cursor:pointer}
+.poster-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center}
+.poster-copy{display:grid;gap:5px;padding:12px}
+.poster-copy strong{font-size:15px}
+.poster-copy small{font-size:12px;color:#aebed5}
+.coming-art{aspect-ratio:2/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#233e65,#09111f 72%);color:#8fc0ff;font:italic 100px Georgia,serif}
+.studio-feature{display:block;width:100%;padding:0;overflow:hidden;text-align:left;background:linear-gradient(145deg,rgba(23,42,67,.9),rgba(10,18,30,.96));border:1px solid var(--glass-line);border-radius:18px;color:#fff;cursor:pointer}
+.studio-art{display:block;position:relative;aspect-ratio:16/9;background:#080f1c}
+.studio-art img{width:100%;height:100%;object-fit:cover;display:block}
+.play-overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(5,12,22,.75);border:1px solid rgba(255,255,255,.6);font-size:22px}
+.studio-copy{display:grid;gap:5px;padding:13px 15px}
+.studio-copy strong{font-size:17px}
+.studio-copy small{color:#aebed5;font-size:13px}
+.specials-card{margin:0 0 28px;padding:20px;border:1px solid var(--glass-line);border-radius:20px;background:linear-gradient(135deg,rgba(22,42,69,.9),rgba(9,17,29,.94));box-shadow:0 14px 38px rgba(0,0,0,.24)}
+.section-kicker{font-size:11px;font-weight:800;letter-spacing:.24em;color:#8fc0ff}
+.specials-copy h2{margin:9px 0;color:#fff;font-size:clamp(22px,4vw,30px);letter-spacing:0;text-transform:none}
+.specials-copy p,.aboutblock p{color:#c5d4e8;font-size:14px;line-height:1.65}
+.specials-link{display:inline-block;margin-top:12px;color:#8fc0ff;text-decoration:none;font-weight:700}
+.specials-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}
+.special-item{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;border:0;background:transparent;text-align:left;color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+.special-item img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid rgba(170,205,255,.2)}
+.special-item strong{font-size:12px;line-height:1.3}
+.special-item small{display:block;color:#aebed5;font-size:10px;margin-top:3px}
+.movie-special img{aspect-ratio:2/3}
+.aboutblock{padding:19px;border-radius:18px;background:linear-gradient(135deg,rgba(19,34,54,.72),rgba(10,16,26,.72));border:1px solid var(--glass-line)}
+.aboutblock h2{margin-bottom:8px;color:#fff;font-size:21px;letter-spacing:0;text-transform:none}
+#legacyChapterSource{display:none!important}
+.mobilebar{display:none!important}
+.quickpanel{top:74px;right:16px;left:auto;bottom:auto;width:min(390px,calc(100vw - 32px))}
+.trailer-modal{z-index:150;padding:12px}
+.trailer-dialog{position:relative;width:min(1100px,100%);overflow:hidden;background:#03060c;border:1px solid rgba(145,190,255,.24);border-radius:18px;box-shadow:0 30px 100px #000}
+.trailer-dialog video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#000}
+.trailer-close{right:12px;top:12px;width:40px;height:40px;z-index:5}
+.player-controls{padding:10px 14px 13px;background:linear-gradient(180deg,#101b2b,#080d16)}
+.video-seek{width:100%;accent-color:#3698ff;display:block;margin:0 0 10px}
+.player-control-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.player-time{color:#e5edf8;font-size:11px;white-space:nowrap}
+.time-separator{color:#71839d}
+.player-buttons{display:flex;align-items:center;gap:clamp(4px,1vw,12px)}
+.player-buttons button{position:relative;width:34px;height:34px;padding:5px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+.player-buttons button:active{background:#1c3554}
+.player-buttons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.player-buttons button:nth-child(2) small,.player-buttons button:nth-child(4) small{position:absolute;font-size:7px;font-weight:800;top:13px;left:12px;color:#fff}
+.video-volume{width:68px;accent-color:#3698ff}
+@media(max-width:700px){
+ .sitebar{height:58px;padding:0 17px}
+ .brand{font-size:25px}
+ .streamhero{margin:12px 12px 0;border-radius:20px}
+ .streamhero .hero-media{aspect-ratio:16/9}
+ .streamhero .heroart{object-fit:cover;object-position:center 38%}
+ .herocopy{padding:20px 16px 19px}
+ .herocopy h1{font-size:clamp(39px,11vw,53px)}
+ .tagline{font-size:13px;line-height:1.5}
+ .genre{font-size:9px;margin:10px 0}
+ .herobuttons{display:flex;gap:8px;margin-top:14px}
+ .primarybtn,.secondarybtn{flex:1;min-width:0;padding:0 7px;font-size:11px;min-height:46px}
+ .previewhint{font-size:10px}
+ main{padding:22px 14px 36px}
+ .recent-progress{grid-template-columns:1fr;gap:9px}
+ .recentcard{gap:12px;padding:11px}
+ .recentcard img{width:102px;height:78px}
+ .recentcard b{font-size:16px}
+ .progresscard{min-height:0}
+ .poster-grid{gap:10px}
+ .poster-copy{padding:10px}
+ .poster-copy strong{font-size:13px}
+ .specials-card{padding:16px}
+ .specials-items{gap:8px}
+ .special-item strong{font-size:10px}
+ .special-item small{font-size:9px}
+ .player-control-row{align-items:flex-start;flex-direction:column}
+ .player-buttons{width:100%;justify-content:space-between}
+ .video-volume{width:48px}
+}
+@media(max-width:370px){
+ .herobuttons{gap:6px}
+ .primarybtn,.secondarybtn{font-size:10px}
+ .specials-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player-buttons button{width:30px}
+ .video-volume{width:38px}
+}
+
+
+/* Refined Christmas atmosphere: near-black with a restrained midnight-blue tint */
+html,body{background:#030509!important}
+body{background:
+ radial-gradient(ellipse at 50% -12%,rgba(18,37,66,.38),transparent 48%),
+ radial-gradient(ellipse at 85% 62%,rgba(11,25,46,.16),transparent 42%),
+ #030509!important}
+body:before,body:after{content:"";position:fixed;inset:-12vh 0 0;z-index:80;pointer-events:none;overflow:hidden}
+body:before{
+ background-image:
+  radial-gradient(2px 2px at 22px 36px,rgba(255,255,255,.85) 50%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 112px 158px,rgba(210,230,255,.8) 50%,transparent 60%),
+  radial-gradient(2px 2px at 208px 82px,rgba(255,255,255,.7) 50%,transparent 60%),
+  radial-gradient(1px 1px at 310px 205px,rgba(220,235,255,.8) 50%,transparent 60%),
+  radial-gradient(2px 2px at 390px 125px,rgba(255,255,255,.65) 50%,transparent 60%);
+ background-size:430px 260px;
+ animation:snowfall 18s linear infinite;
+ opacity:.55
+}
+body:after{
+ background-image:
+  radial-gradient(1px 1px at 65px 90px,rgba(255,255,255,.9) 50%,transparent 60%),
+  radial-gradient(2px 2px at 180px 220px,rgba(210,230,255,.65) 50%,transparent 60%),
+  radial-gradient(1px 1px at 280px 40px,rgba(255,255,255,.8) 50%,transparent 60%);
+ background-size:340px 300px;
+ animation:snowfall 27s linear infinite;
+ opacity:.32
+}
+@keyframes snowfall{from{transform:translate3d(0,-5vh,0)}to{transform:translate3d(28px,105vh,0)}}
+.sitebar{position:relative;isolation:isolate;background:rgba(3,5,9,.92)!important}
+.nav-lights{position:absolute;z-index:0;right:13px;top:3px;width:205px;height:62px;pointer-events:none;opacity:.92}
+.nav-lights:before{content:"";position:absolute;left:2px;right:2px;top:9px;height:34px;border-top:1px solid rgba(190,205,225,.45);border-radius:50% 50% 0 0;transform:rotate(2deg)}
+.nav-lights i{position:absolute;top:24px;width:7px;height:10px;border-radius:45% 45% 55% 55%;background:#f5d58b;box-shadow:0 0 7px currentColor,0 0 13px currentColor;transform:rotate(12deg)}
+.nav-lights i:nth-child(1){left:10px;top:23px;color:#ffd66e;background:#ffd66e}
+.nav-lights i:nth-child(2){left:31px;top:27px;color:#ff687b;background:#ff687b}
+.nav-lights i:nth-child(3){left:52px;top:30px;color:#70c7ff;background:#70c7ff}
+.nav-lights i:nth-child(4){left:73px;top:31px;color:#f8d77b;background:#f8d77b}
+.nav-lights i:nth-child(5){left:94px;top:30px;color:#ff7184;background:#ff7184}
+.nav-lights i:nth-child(6){left:115px;top:27px;color:#7fcaff;background:#7fcaff}
+.nav-lights i:nth-child(7){left:136px;top:22px;color:#f9d77e;background:#f9d77e}
+.nav-lights i:nth-child(8){left:157px;top:17px;color:#ff7184;background:#ff7184}
+.nav-lights i:nth-child(9){left:178px;top:13px;color:#7fcaff;background:#7fcaff}
+.nav-lights i:nth-child(10){left:198px;top:10px;color:#f9d77e;background:#f9d77e}
+.nav-lights i:nth-child(11){left:145px;top:42px;color:#ff7184;background:#ff7184;width:5px;height:7px}
+.baractions{position:relative;z-index:2}
+.brand{position:relative;z-index:2}
+.streamhero{background:#030509!important}
+.herocopy{background:linear-gradient(145deg,rgba(12,20,33,.96),rgba(4,7,12,.98))!important}
+.christmas-wordmark{position:relative;display:block;width:max-content;max-width:100%;z-index:2}
+.santa-hat{position:absolute;z-index:4;left:-13px;top:-29px;width:76px;height:47px;display:block;transform:rotate(-23deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.8));pointer-events:none}
+.santa-hat:before{content:"";position:absolute;left:8px;top:8px;width:57px;height:27px;background:linear-gradient(145deg,#f34850,#b90921 78%);border-radius:60% 55% 10% 8%;transform:skew(-15deg) rotate(-7deg);clip-path:polygon(0 100%,12% 47%,35% 8%,67% 0,100% 22%,84% 100%)}
+.santa-hat:after{content:"";position:absolute;left:7px;top:28px;width:61px;height:11px;background:linear-gradient(#fff,#dce4ee);border-radius:50% 45% 42% 35%;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.santa-hat i{position:absolute;left:57px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(220,230,245,.45),0 2px 5px #000}
+.holiday-sky{position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
+.sleigh-silhouette{position:absolute;right:7%;top:8%;width:clamp(72px,13vw,145px);height:auto;color:rgba(3,7,13,.88);filter:drop-shadow(0 1px 2px rgba(220,235,255,.25));opacity:.85}
+.snowman{position:absolute;right:18px;bottom:18px;width:62px;height:84px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.75));opacity:.94}
+.snowman-head{position:absolute;left:20px;top:12px;width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#fff,#b9c8d8);box-shadow:inset -4px -3px 5px rgba(34,54,77,.25)}
+.snowman-body{position:absolute;left:11px;top:34px;width:43px;height:46px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#fff,#aebed0);box-shadow:inset -6px -5px 9px rgba(34,54,77,.28)}
+.snowman-hat{position:absolute;z-index:2;left:18px;top:5px;width:29px;height:10px;background:#b91528;border-radius:3px 3px 0 0;transform:rotate(-7deg)}
+.snowman-hat:after{content:"";position:absolute;left:-3px;bottom:-3px;width:35px;height:5px;border-radius:4px;background:#f4f5f8}
+.snowman-scarf{position:absolute;z-index:3;left:16px;top:37px;width:34px;height:7px;border-radius:4px;background:#b91528;transform:rotate(-5deg)}
+.snowman-scarf:after{content:"";position:absolute;right:2px;top:3px;width:7px;height:19px;border-radius:0 0 4px 4px;background:#b91528;transform:rotate(-8deg)}
+.snowman-arm{position:absolute;z-index:4;top:44px;width:19px;height:2px;background:#70513d}
+.snowman-arm.left{left:-2px;transform:rotate(-28deg)}
+.snowman-arm.right{right:-1px;transform:rotate(25deg)}
+.snowman-arm:after{content:"";position:absolute;right:0;top:-5px;width:10px;height:2px;background:#70513d;transform:rotate(35deg)}
+@media(max-width:700px){
+ .nav-lights{right:7px;top:0;width:176px;transform:scale(.84);transform-origin:top right;opacity:.83}
+ .santa-hat{left:-9px;top:-25px;transform:scale(.82) rotate(-23deg);transform-origin:bottom left}
+ .snowman{right:10px;bottom:10px;transform:scale(.78);transform-origin:bottom right}
+ .sleigh-silhouette{right:5%;top:7%;width:86px}
+}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+
+
+@keyframes bulbTwinkle{0%,100%{opacity:.72;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.45)}}
+.nav-lights i:nth-child(odd){animation:bulbTwinkle 2.8s ease-in-out infinite}
+.nav-lights i:nth-child(even){animation:bulbTwinkle 3.4s ease-in-out infinite .8s}
+
 </style></head><body>
 <canvas id="rain"></canvas>
 <header class="sitebar" aria-label="ECLIPSE navigation">
   <a class="brand" href="/eclipse/" aria-label="ECLIPSE home">ECLIPSE</a>
-  <nav class="desktopnav"><a href="#home">Home</a><a href="#chapters">The Novel</a><a href="#about">About</a></nav>
-  <div class="baractions"><button type="button" class="navicon" id="topSearch" aria-label="Search chapters">⌕</button><button type="button" class="navicon" id="topSaved" aria-label="Saved chapters"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3.75A1.75 1.75 0 0 1 7.75 2h8.5A1.75 1.75 0 0 1 18 3.75V22l-6-3.8L6 22V3.75Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button type="button" class="navicon" id="menuOpen" aria-label="Reading settings">☰</button></div>
-</header>
-<section class="streamhero" id="home" aria-label="ECLIPSE featured title">
-  <div class="hero-media">
-    <img class="heroart" src="cover.jpg" alt="ECLIPSE Volume One cover">
-    <video class="herovideo" id="heroVideo" muted playsinline preload="none" poster="cover.jpg" aria-label="ECLIPSE trailer preview"></video>
-    <button class="preview-volume" id="previewVolume" type="button" aria-label="Turn preview sound on" aria-pressed="false"><svg class="volume-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path class="volume-waves" d="M15 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  <div class="baractions">
+    <button type="button" class="navicon" id="topSearch" aria-label="Search chapters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg>
+    </button>
+    <button type="button" class="navicon" id="topSaved" aria-label="Saved chapters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>
+    </button>
+    <button type="button" class="navicon" id="menuOpen" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
   </div>
-  <div class="herocopy"><div class="eyebrow">A NOVEL BY WANDILE SHAW</div><h1>ECLIPSE</h1>
+  <div class="nav-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<section class="streamhero christmas-hero" id="home" aria-label="ECLIPSE Christmas featured title">
+  <div class="hero-media">
+    <img class="heroart" src="christmas-hero.webp" alt="Eclipse overlooking snowy Blackthorne City at Christmas">
+    <video class="herovideo" id="heroVideo" muted playsinline preload="none" poster="christmas-hero.webp" aria-label="ECLIPSE trailer preview"></video>
+    <button class="preview-volume" id="previewVolume" type="button" aria-label="Turn preview sound on" aria-pressed="false">
+      <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+    </button>
+  </div>
+  <div class="heroshade"></div>
+  <div class="holiday-sky" aria-hidden="true">
+    <svg class="sleigh-silhouette" viewBox="0 0 180 58"><path d="M8 34h75l-8 9H25l-8-5M32 28l13-13 13 13M54 28l13-13 13 13M76 28l13-13 13 13M105 17l-8 8 8 8 8-8zM122 17l-8 8 8 8 8-8zM139 17l-8 8 8 8 8-8zM93 37h68l-9 8h-50z" fill="currentColor"/><path d="M98 45q28 13 57 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="snowman"><i class="snowman-hat"></i><i class="snowman-head"></i><i class="snowman-body"></i><i class="snowman-scarf"></i><i class="snowman-arm left"></i><i class="snowman-arm right"></i></div>
+  </div>
+  <div class="herocopy">
+    <div class="brand-lockup"><span class="eyebrow">A NOVEL BY WANDILE SHAW</span></div>
+    <h1 class="christmas-wordmark">ECLIPSE<span class="santa-hat" aria-hidden="true"><i></i></span></h1>
+    <p class="universe-label">THE UNIVERSE</p>
     <p class="genre">ACTION <span>•</span> MYSTERY <span>•</span> SUPERHERO</p>
     <p class="tagline">A student by day. A vigilante by night. In Blackthorne City, the truth doesn't stay buried — it evolves.</p>
-    <div class="herobuttons"><button class="primarybtn" type="button" id="heroRead">▣ &nbsp; Read Volume One</button><button class="secondarybtn" id="watchTrailer" type="button">▶ &nbsp; Watch Trailer</button></div>
+    <div class="herobuttons">
+      <button class="primarybtn" type="button" id="heroRead">▣ &nbsp; Read Volume One</button>
+      <button class="secondarybtn" id="watchTrailer" type="button">▶ &nbsp; Watch Trailer</button>
+    </div>
     <p class="previewhint" id="previewHint">Volume One · Illustrated novel · Preview plays silently</p>
   </div>
 </section>
+
 <main>
-<a id="ep17" href="#episode-17" hidden aria-hidden="true" tabindex="-1"></a>
-<section class="featureblock" id="recentlyViewed"><h2>Pick up where you left off</h2><div class="recent-progress"><a class="recentcard" id="recentLink" href="#episode-1"><img src="t-1.jpg" alt=""><span><b id="recentTitle">The Other Life</b><small id="recentMeta">Start Reading · Chapter 1</small><i class="progressline"><em id="recentProgress"></em></i></span><strong>→</strong></a><div class="progresscard"><div><b id="progressLabel">Start your journey</b><small id="progressDetail">Your progress is saved on this device.</small></div><strong id="progressPercent">0%</strong><i class="progressline"><em id="overallProgress"></em></i></div></div></section>
-<section class="book-shelf" aria-label="The book"><div class="shelf-head"><h2>The book</h2></div><div class="book-swipe" id="bookSwipe">
-<a class="booktile" href="#episode-0" id="ep0"><span class="tileicon" aria-hidden="true">▤</span><span><strong>Title Page &amp; Contents</strong><small>Front matter and full chapter list</small></span></a>
-<a class="booktile" href="#episode-17" id="ackCard"><span class="tileicon" aria-hidden="true">✦</span><span><strong>Acknowledgements</strong><small>A note of gratitude</small></span></a>
-</div></section>
-<section class="featureblock aboutblock" id="about"><h2>About ECLIPSE</h2><p>ECLIPSE is an illustrated superhero novel by Wandile Shaw. Follow a student living a double life in Blackthorne City, where secrets, danger and a changing world collide.</p></section>
-<h2 id="chapters">Chapters</h2><div class="cards"><a class="ep" href="#episode-1" id="ep1"><div class="th" style="background-image:url(t-1.jpg)"></div><div><div class="n">CHAPTER 1<span class="pgv" data-n="1"></span></div><div class="ti">The Other Life</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-2" id="ep2"><div class="th" style="background-image:url(t-2.jpg)"></div><div><div class="n">CHAPTER 2<span class="pgv" data-n="2"></span></div><div class="ti">The Warning</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-3" id="ep3"><div class="th" style="background-image:url(t-3.jpg)"></div><div><div class="n">CHAPTER 3<span class="pgv" data-n="3"></span></div><div class="ti">The Man Who Disappeared</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-4" id="ep4"><div class="th" style="background-image:url(t-4.jpg)"></div><div><div class="n">CHAPTER 4<span class="pgv" data-n="4"></span></div><div class="ti">The Things We Leave Behind</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-5" id="ep5"><div class="th" style="background-image:url(t-5.jpg)"></div><div><div class="n">CHAPTER 5<span class="pgv" data-n="5"></span></div><div class="ti">The First Night</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-6" id="ep6"><div class="th" style="background-image:url(t-6.jpg)"></div><div><div class="n">CHAPTER 6<span class="pgv" data-n="6"></span></div><div class="ti">Beneath the Surface</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-7" id="ep7"><div class="th" style="background-image:url(t-7.jpg)"></div><div><div class="n">CHAPTER 7<span class="pgv" data-n="7"></span></div><div class="ti">Under Construction</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-8" id="ep8"><div class="th" style="background-image:url(t-8.jpg)"></div><div><div class="n">CHAPTER 8<span class="pgv" data-n="8"></span></div><div class="ti">Foundations</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-9" id="ep9"><div class="th" style="background-image:url(t-9.jpg)"></div><div><div class="n">CHAPTER 9<span class="pgv" data-n="9"></span></div><div class="ti">Integration</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-10" id="ep10"><div class="th" style="background-image:url(t-10.jpg)"></div><div><div class="n">CHAPTER 10<span class="pgv" data-n="10"></span></div><div class="ti">The Other Side of the Mask</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-11" id="ep11"><div class="th" style="background-image:url(t-11.jpg)"></div><div><div class="n">CHAPTER 11<span class="pgv" data-n="11"></span></div><div class="ti">A New Beginning</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-12" id="ep12"><div class="th" style="background-image:url(t-12.jpg)"></div><div><div class="n">CHAPTER 12<span class="pgv" data-n="12"></span></div><div class="ti">Ghosts in the System</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-13" id="ep13"><div class="th" style="background-image:url(t-13.jpg)"></div><div><div class="n">CHAPTER 13<span class="pgv" data-n="13"></span></div><div class="ti">Two Shadows</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-14" id="ep14"><div class="th" style="background-image:url(t-14.jpg)"></div><div><div class="n">CHAPTER 14<span class="pgv" data-n="14"></span></div><div class="ti">Escalation</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-15" id="ep15"><div class="th" style="background-image:url(t-15.jpg)"></div><div><div class="n">CHAPTER 15<span class="pgv" data-n="15"></span></div><div class="ti">The Big Bad Wolf</div></div><div class="go">&rarr;</div></a><a class="ep" href="#episode-16" id="ep16"><div class="th" style="background-image:url(t-16.jpg)"></div><div><div class="n">CHAPTER 16<span class="pgv" data-n="16"></span></div><div class="ti">The Last Move</div></div><div class="go">&rarr;</div></a></div>
-<div class="acts"><a id="wach" target="_blank" rel="noopener" href="#" hidden>&#128276; Get updates on WhatsApp</a><button type="button" id="shr">&#128279; Share Eclipse</button></div>
-<div class="rate" id="rate" hidden><h2>Rate Eclipse</h2><div class="stars" id="stars"><button type="button" data-s="1" aria-label="1 star">&#9733;</button><button type="button" data-s="2" aria-label="2 stars">&#9733;</button><button type="button" data-s="3" aria-label="3 stars">&#9733;</button><button type="button" data-s="4" aria-label="4 stars">&#9733;</button><button type="button" data-s="5" aria-label="5 stars">&#9733;</button></div><p id="rmsg"></p></div>
+
+<section class="featureblock" id="recentlyViewed">
+  <h2>Continue Your Journey</h2>
+  <div class="recent-progress">
+    <a class="recentcard" id="recentLink" href="#episode-1">
+      <img src="t-1.jpg" alt="Volume One chapter artwork">
+      <span><b id="recentTitle">The Other Life</b><small id="recentMeta">Start Reading · Chapter 1</small><i class="progressline"><em id="recentProgress"></em></i><small class="progress-caption">Reading progress</small></span>
+      <strong aria-hidden="true">→</strong>
+    </a>
+    <div class="progresscard">
+      <div><b id="progressLabel">Start your journey</b><small id="progressDetail">Your progress is saved on this device.</small></div>
+      <strong id="progressPercent">0%</strong>
+      <i class="progressline"><em id="overallProgress"></em></i>
+    </div>
+  </div>
+</section>
+
+<section class="shelf-section" id="books">
+  <div class="section-heading"><h2>Explore the Books</h2><a href="#books" class="textlink">View all <span>→</span></a></div>
+  <div class="poster-grid books-grid">
+    <button class="poster-card" type="button" id="volumeOneCard" aria-label="Open Volume One chapters">
+      <img src="volume-one-cover.webp" alt="ECLIPSE Volume One cover">
+      <span class="poster-copy"><strong>Volume One</strong><small>Available · Illustrated novel</small></span>
+    </button>
+    <div class="poster-card coming-card" aria-label="Volume Two coming soon">
+      <div class="coming-art"><span>II</span></div>
+      <span class="poster-copy"><strong>Volume Two</strong><small>Coming soon</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="shelf-section" id="studios">
+  <div class="section-heading"><h2>ECLIPSE Studios</h2><a href="#studios" class="textlink">View all <span>→</span></a></div>
+  <button class="studio-feature" type="button" id="studioTrailer">
+    <span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas animated movie artwork"><span class="play-overlay">▶</span></span>
+    <span class="studio-copy"><strong>Watch the Christmas special</strong><small>Discover the cinematic world of ECLIPSE.</small></span>
+  </button>
+</section>
+
+<section class="specials-card" id="specials">
+  <div class="specials-copy">
+    <span class="section-kicker">SPECIAL EDITIONS</span>
+    <h2>Stories beyond the ordinary.</h2>
+    <p>Standalone adventures, seasonal stories and exclusive releases beyond the main ECLIPSE storyline.</p>
+    <a href="#christmas-release" class="specials-link">Explore Specials <span>→</span></a>
+  </div>
+  <div class="specials-items" id="christmas-release">
+    <a class="special-item" href="winter-poster.webp" target="_blank" rel="noopener">
+      <img src="winter-poster.webp" alt="ECLIPSE A Christmas Special poster">
+      <span><strong>ECLIPSE: A Christmas Special</strong><small>Seasonal special</small></span>
+    </a>
+    <a class="special-item" href="winter-book.webp" target="_blank" rel="noopener">
+      <img src="winter-book.webp" alt="ECLIPSE Christmas companion book artwork">
+      <span><strong>Christmas companion book</strong><small>A standalone ECLIPSE story</small></span>
+    </a>
+    <button class="special-item movie-special" type="button" id="specialMovie">
+      <img src="winter-movie.webp" alt="ECLIPSE Christmas animated movie artwork">
+      <span><strong>Christmas animated movie</strong><small>Watch the film</small></span>
+    </button>
+  </div>
+</section>
+
+<section class="featureblock aboutblock" id="about">
+  <h2>The Universe</h2>
+  <p>Explore the characters, places, stories and mysteries that shape the world of ECLIPSE.</p>
+  <a class="textlink" href="#about">Explore the Universe <span>→</span></a>
+</section>
+
+<div id="legacyChapterSource" hidden aria-hidden="true"><a aria-hidden="true" hidden="" href="#episode-17" id="ep17" tabindex="-1"></a>
+<a class="booktile" href="#episode-0" id="ep0"><span aria-hidden="true" class="tileicon">▤</span><span><strong>Title Page &amp; Contents</strong><small>Front matter and full chapter list</small></span></a>
+<a class="booktile" href="#episode-17" id="ackCard"><span aria-hidden="true" class="tileicon">✦</span><span><strong>Acknowledgements</strong><small>A note of gratitude</small></span></a>
+<a class="ep" href="#episode-1" id="ep1"><div class="th" style="background-image:url(t-1.jpg)"></div><div><div class="n">CHAPTER 1<span class="pgv" data-n="1"></span></div><div class="ti">The Other Life</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-2" id="ep2"><div class="th" style="background-image:url(t-2.jpg)"></div><div><div class="n">CHAPTER 2<span class="pgv" data-n="2"></span></div><div class="ti">The Warning</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-3" id="ep3"><div class="th" style="background-image:url(t-3.jpg)"></div><div><div class="n">CHAPTER 3<span class="pgv" data-n="3"></span></div><div class="ti">The Man Who Disappeared</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-4" id="ep4"><div class="th" style="background-image:url(t-4.jpg)"></div><div><div class="n">CHAPTER 4<span class="pgv" data-n="4"></span></div><div class="ti">The Things We Leave Behind</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-5" id="ep5"><div class="th" style="background-image:url(t-5.jpg)"></div><div><div class="n">CHAPTER 5<span class="pgv" data-n="5"></span></div><div class="ti">The First Night</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-6" id="ep6"><div class="th" style="background-image:url(t-6.jpg)"></div><div><div class="n">CHAPTER 6<span class="pgv" data-n="6"></span></div><div class="ti">Beneath the Surface</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-7" id="ep7"><div class="th" style="background-image:url(t-7.jpg)"></div><div><div class="n">CHAPTER 7<span class="pgv" data-n="7"></span></div><div class="ti">Under Construction</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-8" id="ep8"><div class="th" style="background-image:url(t-8.jpg)"></div><div><div class="n">CHAPTER 8<span class="pgv" data-n="8"></span></div><div class="ti">Foundations</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-9" id="ep9"><div class="th" style="background-image:url(t-9.jpg)"></div><div><div class="n">CHAPTER 9<span class="pgv" data-n="9"></span></div><div class="ti">Integration</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-10" id="ep10"><div class="th" style="background-image:url(t-10.jpg)"></div><div><div class="n">CHAPTER 10<span class="pgv" data-n="10"></span></div><div class="ti">The Other Side of the Mask</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-11" id="ep11"><div class="th" style="background-image:url(t-11.jpg)"></div><div><div class="n">CHAPTER 11<span class="pgv" data-n="11"></span></div><div class="ti">A New Beginning</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-12" id="ep12"><div class="th" style="background-image:url(t-12.jpg)"></div><div><div class="n">CHAPTER 12<span class="pgv" data-n="12"></span></div><div class="ti">Ghosts in the System</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-13" id="ep13"><div class="th" style="background-image:url(t-13.jpg)"></div><div><div class="n">CHAPTER 13<span class="pgv" data-n="13"></span></div><div class="ti">Two Shadows</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-14" id="ep14"><div class="th" style="background-image:url(t-14.jpg)"></div><div><div class="n">CHAPTER 14<span class="pgv" data-n="14"></span></div><div class="ti">Escalation</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-15" id="ep15"><div class="th" style="background-image:url(t-15.jpg)"></div><div><div class="n">CHAPTER 15<span class="pgv" data-n="15"></span></div><div class="ti">The Big Bad Wolf</div></div><div class="go">→</div></a>
+<a class="ep" href="#episode-16" id="ep16"><div class="th" style="background-image:url(t-16.jpg)"></div><div><div class="n">CHAPTER 16<span class="pgv" data-n="16"></span></div><div class="ti">The Last Move</div></div><div class="go">→</div></a></div>
+<div class="rate" id="rate" hidden><h2>Rate Eclipse</h2><div class="stars" id="stars"><button type="button" data-s="1" aria-label="1 stars">★</button><button type="button" data-s="2" aria-label="2 stars">★</button><button type="button" data-s="3" aria-label="3 stars">★</button><button type="button" data-s="4" aria-label="4 stars">★</button><button type="button" data-s="5" aria-label="5 stars">★</button></div><p id="rmsg"></p></div>
 </main>
+
 <footer><a href="/" style="color:inherit;text-decoration:none">&larr; Wandile's Internet Corner</a><br>&copy; Wandile</footer>
-<div class="trailer-modal" id="trailerModal" aria-hidden="true"><div class="trailer-dialog" role="dialog" aria-modal="true" aria-label="ECLIPSE official trailer"><button class="trailer-close" id="closeTrailer" type="button" aria-label="Close trailer">×</button><video id="fullTrailer" playsinline preload="none" aria-label="ECLIPSE official trailer"></video></div></div>
+<div class="trailer-modal" id="trailerModal" aria-hidden="true">
+  <div class="trailer-dialog" role="dialog" aria-modal="true" aria-label="ECLIPSE trailer player">
+    <button class="trailer-close" id="closeTrailer" type="button" aria-label="Close trailer">×</button>
+    <video id="fullTrailer" playsinline preload="none" aria-label="ECLIPSE official trailer"></video>
+    <div class="player-controls" id="playerControls">
+      <input id="videoSeek" class="video-seek" type="range" min="0" max="1000" value="0" aria-label="Seek video">
+      <div class="player-control-row">
+        <span class="player-time"><span id="videoElapsed">0:00</span><span class="time-separator"> / </span><span id="videoDuration">0:00</span></span>
+        <div class="player-buttons">
+          <button type="button" id="pipBtn" aria-label="Picture in Picture" title="Picture in Picture"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M12 12h7v5h-7z"/></svg></button>
+          <button type="button" id="rewindBtn" aria-label="Back 10 seconds" title="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M11 7 4 12l7 5zM20 7l-7 5 7 5z"/><path d="M4 4v4h4"/></svg><small>10</small></button>
+          <button type="button" id="playPauseBtn" aria-label="Pause" title="Play/Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg></button>
+          <button type="button" id="forwardBtn" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="m13 7 7 5-7 5zM4 7l7 5-7 5z"/><path d="M20 4v4h-4"/></svg><small>10</small></button>
+          <button type="button" id="volumeBtn" aria-label="Mute" title="Mute/unmute"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg></button>
+          <input id="videoVolume" class="video-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+          <button type="button" id="airplayBtn" aria-label="AirPlay" title="AirPlay"><svg viewBox="0 0 24 24"><path d="M5 4h14v10"/><path d="m12 20-5-6h10z"/></svg></button>
+          <button type="button" id="fullscreenBtn" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="chapter-picker" id="chapterPicker" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="picker-backdrop" data-picker-close></div><section class="picker-sheet"><div class="picker-head"><div><small>VOLUME ONE</small><h2 id="pickerTitle">Choose a chapter</h2></div><button type="button" data-picker-close aria-label="Close chapter selection">✕</button></div><div class="picker-list" id="pickerList"></div></section></div>
 <div class="quickpanel" id="searchPanel" aria-hidden="true"><div class="quickhead"><b>Search ECLIPSE</b><button type="button" data-dismiss="searchPanel">✕</button></div><input id="chapterSearch" type="search" placeholder="Search chapters by title…"><div id="searchResults" class="quickresults"></div></div>
 <div class="quickpanel" id="savedPanel" aria-hidden="true"><div class="quickhead"><b>Saved chapters</b><button type="button" data-dismiss="savedPanel">✕</button></div><div id="savedResults" class="quickresults"></div></div>
@@ -423,7 +763,7 @@ else{prompt('Copy this link',url)}
  const video=document.getElementById('heroVideo'),hero=document.querySelector('.streamhero'),previewVolume=document.getElementById('previewVolume');
  const modal=document.getElementById('trailerModal'),full=document.getElementById('fullTrailer');let trailerReady=false,previewTimer=null,previewSound=false;
  const trailerSrc='trailer.mp4';
- function setPreviewSound(on){previewSound=!!on;video.muted=!previewSound;const waves=previewVolume.querySelector('.volume-waves');if(waves)waves.style.display=previewSound?'':'none';previewVolume.setAttribute('aria-label',previewSound?'Mute preview':'Turn preview sound on');previewVolume.setAttribute('aria-pressed',String(previewSound));}
+ function setPreviewSound(on){previewSound=!!on;video.muted=!previewSound;previewVolume.classList.toggle('sound-on',previewSound);previewVolume.setAttribute('aria-label',previewSound?'Mute preview':'Turn preview sound on');previewVolume.setAttribute('aria-pressed',String(previewSound));}
  function setupTrailer(){video.src=trailerSrc;full.src=trailerSrc;video.load();video.addEventListener('loadeddata',()=>{trailerReady=true;setPreviewSound(false);video.controls=false;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(playPreview,5000)}, {once:true});video.addEventListener('error',()=>{trailerReady=false;document.getElementById('previewHint').textContent='Trailer preview will appear when the separate video is added.'},{once:true});}
  function stopPreview(){clearTimeout(previewTimer);hero.classList.remove('video-on');video.pause();try{video.currentTime=0}catch(e){}}
  function playPreview(){if(!trailerReady||modal.classList.contains('open'))return;hero.classList.add('video-on');video.muted=!previewSound;video.controls=false;try{video.currentTime=0}catch(e){}video.play().catch(()=>hero.classList.remove('video-on'));clearTimeout(previewTimer);previewTimer=setTimeout(()=>{stopPreview();setTimeout(playPreview,5000)},12000)}
@@ -438,4 +778,57 @@ else{prompt('Copy this link',url)}
  setupTrailer();
 })();
 </script>
+
+<script>
+(function(){
+  const one=document.getElementById('volumeOneCard');
+  if(one) one.addEventListener('click',()=>document.getElementById('heroRead').click());
+  const studio=document.getElementById('studioTrailer');
+  const specialMovie=document.getElementById('specialMovie');
+  if(studio) studio.addEventListener('click',()=>document.getElementById('watchTrailer').click());
+  if(specialMovie) specialMovie.addEventListener('click',()=>document.getElementById('watchTrailer').click());
+
+  const video=document.getElementById('fullTrailer');
+  if(!video) return;
+  const seek=document.getElementById('videoSeek');
+  const elapsed=document.getElementById('videoElapsed');
+  const duration=document.getElementById('videoDuration');
+  const play=document.getElementById('playPauseBtn');
+  const volume=document.getElementById('volumeBtn');
+  const volumeRange=document.getElementById('videoVolume');
+  const fmt=t=>{if(!Number.isFinite(t))return '0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+  function update(){
+    if(Number.isFinite(video.duration)&&video.duration>0){
+      seek.value=String(Math.round(video.currentTime/video.duration*1000));
+      duration.textContent=fmt(video.duration);
+    }
+    elapsed.textContent=fmt(video.currentTime||0);
+    play.setAttribute('aria-label',video.paused?'Play':'Pause');
+    play.innerHTML=video.paused?'<svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>';
+    volume.setAttribute('aria-label',video.muted||video.volume===0?'Unmute':'Mute');
+  }
+  video.addEventListener('timeupdate',update);
+  video.addEventListener('loadedmetadata',update);
+  video.addEventListener('play',update);
+  video.addEventListener('pause',update);
+  video.addEventListener('volumechange',update);
+  seek.addEventListener('input',()=>{if(Number.isFinite(video.duration))video.currentTime=(Number(seek.value)/1000)*video.duration});
+  play.addEventListener('click',()=>{if(video.paused)video.play().catch(()=>{});else video.pause()});
+  document.getElementById('rewindBtn').addEventListener('click',()=>{video.currentTime=Math.max(0,video.currentTime-10)});
+  document.getElementById('forwardBtn').addEventListener('click',()=>{video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10)});
+  volume.addEventListener('click',()=>{video.muted=!video.muted;if(!video.muted&&video.volume===0)video.volume=1;volumeRange.value=String(video.muted?0:video.volume);update()});
+  volumeRange.addEventListener('input',()=>{video.volume=Number(volumeRange.value);video.muted=video.volume===0;update()});
+  document.getElementById('pipBtn').addEventListener('click',async()=>{
+    try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(document.pictureInPictureEnabled&&video.requestPictureInPicture)await video.requestPictureInPicture()}catch(e){}
+  });
+  document.getElementById('airplayBtn').addEventListener('click',()=>{
+    try{if(video.webkitShowPlaybackTargetPicker)video.webkitShowPlaybackTargetPicker()}catch(e){}
+  });
+  document.getElementById('fullscreenBtn').addEventListener('click',()=>{
+    try{if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else if(video.requestFullscreen)video.requestFullscreen()}catch(e){}
+  });
+  update();
+})();
+</script>
+
 </body></html>
