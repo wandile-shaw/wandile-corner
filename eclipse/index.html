@@ -513,21 +513,21 @@ img,video,svg{max-width:100%}
 </section>
 
 <section class="shelf-section" id="books">
-  <div class="section-heading"><h2>Explore the Books</h2><a href="#books" class="textlink">View all <span>→</span></a></div>
+  <div class="section-heading"><h2>Explore the Books</h2><button type="button" class="textlink" data-view="books">View all <span>→</span></button></div>
   <div class="poster-grid books-grid">
     <button class="poster-card" type="button" id="volumeOneCard" aria-label="Open Volume One chapters">
       <img src="volume-one-cover.webp" alt="ECLIPSE Volume One cover">
       <span class="poster-copy"><strong>Volume One</strong><small>Available · Illustrated novel</small></span>
     </button>
-    <div class="poster-card coming-card" aria-label="Volume Two coming soon">
-      <div class="coming-art"><span>II</span></div>
-      <span class="poster-copy"><strong>Volume Two</strong><small>Coming soon</small></span>
-    </div>
+    <a class="poster-card" href="christmas.html" aria-label="Read the Christmas novella">
+      <img src="winter-book.webp" alt="ECLIPSE Christmas novella cover">
+      <span class="poster-copy"><strong>The Night Before Christmas</strong><small>Available · Christmas novella</small></span>
+    </a>
   </div>
 </section>
 
 <section class="shelf-section" id="studios">
-  <div class="section-heading"><h2>ECLIPSE Studios</h2><a href="#studios" class="textlink">View all <span>→</span></a></div>
+  <div class="section-heading"><h2>ECLIPSE Studios</h2><button type="button" class="textlink" data-view="studios">View all <span>→</span></button></div>
   <button class="studio-feature" type="button" id="studioTrailer">
     <span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas animated movie artwork"><span class="play-overlay">▶</span></span>
     <span class="studio-copy"><strong>Watch the Christmas special</strong><small>Discover the cinematic world of ECLIPSE.</small></span>
@@ -539,20 +539,20 @@ img,video,svg{max-width:100%}
     <span class="section-kicker">SPECIAL EDITIONS</span>
     <h2>Stories beyond the ordinary.</h2>
     <p>Standalone adventures, seasonal stories and exclusive releases beyond the main ECLIPSE storyline.</p>
-    <a href="#christmas-release" class="specials-link">Explore Specials <span>→</span></a>
+    <button type="button" class="specials-link" data-view="specials">Explore Specials <span>→</span></button>
   </div>
   <div class="specials-items" id="christmas-release">
-    <a class="special-item" href="winter-poster.webp" target="_blank" rel="noopener">
+    <button class="special-item" type="button" data-lightbox="winter-poster.webp" data-alt="ECLIPSE A Christmas Special poster">
       <img src="winter-poster.webp" alt="ECLIPSE A Christmas Special poster">
-      <span><strong>ECLIPSE: A Christmas Special</strong><small>Seasonal special</small></span>
+      <span><strong>ECLIPSE: A Christmas Special</strong><small>Tap to view poster</small></span>
+    </button>
+    <a class="special-item" href="christmas.html">
+      <img src="winter-book.webp" alt="ECLIPSE Christmas novella cover">
+      <span><strong>Christmas companion book</strong><small>Read the novella</small></span>
     </a>
-    <a class="special-item" href="winter-book.webp" target="_blank" rel="noopener">
-      <img src="winter-book.webp" alt="ECLIPSE Christmas companion book artwork">
-      <span><strong>Christmas companion book</strong><small>A standalone ECLIPSE story</small></span>
-    </a>
-    <button class="special-item movie-special" type="button" id="specialMovie">
+    <button class="special-item movie-special" type="button" data-view="studios">
       <img src="winter-movie.webp" alt="ECLIPSE Christmas animated movie artwork">
-      <span><strong>Christmas animated movie</strong><small>Watch the film</small></span>
+      <span><strong>Christmas animated movie</strong><small>Coming soon</small></span>
     </button>
   </div>
 </section>
@@ -560,7 +560,7 @@ img,video,svg{max-width:100%}
 <section class="featureblock aboutblock" id="about">
   <h2>The Universe</h2>
   <p>Explore the characters, places, stories and mysteries that shape the world of ECLIPSE.</p>
-  <a class="textlink" href="#about">Explore the Universe <span>→</span></a>
+  <button type="button" class="textlink" data-view="universe">Explore the Universe <span>→</span></button>
 </section>
 
 <div id="legacyChapterSource" hidden aria-hidden="true"><a aria-hidden="true" hidden="" href="#episode-17" id="ep17" tabindex="-1"></a>
@@ -586,6 +586,52 @@ img,video,svg{max-width:100%}
 </main>
 
 <footer><a href="/" style="color:inherit;text-decoration:none">&larr; Wandile's Internet Corner</a><br>&copy; Wandile</footer>
+
+<div class="viewpanel" id="vw-books" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>All Books</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div>
+<div class="vp-body"><p class="vp-lead">Every ECLIPSE story, starting with Volume One.</p>
+<div class="poster-grid">
+<button class="poster-card" type="button" data-vol1><img src="volume-one-cover.webp" alt="ECLIPSE Volume One cover"><span class="poster-copy"><strong>Volume One</strong><small>Available · Illustrated novel</small></span></button>
+<a class="poster-card" href="christmas.html"><img src="winter-book.webp" alt="ECLIPSE Christmas novella cover"><span class="poster-copy"><strong>The Night Before Christmas</strong><small>Available · Christmas novella</small></span></a>
+<div class="poster-card coming-card"><div class="coming-art"><span>II</span></div><span class="poster-copy"><strong>Volume Two</strong><small>Coming soon</small></span></div>
+<div class="poster-card coming-card"><div class="coming-art"><span>&#10022;</span></div><span class="poster-copy"><strong>More stories</strong><small>Coming soon</small></span></div>
+</div></div></div>
+
+<div class="viewpanel" id="vw-studios" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>ECLIPSE Studios</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div>
+<div class="vp-body"><p class="vp-lead">Trailers and films from the world of ECLIPSE.</p>
+<div class="vstack">
+<button class="studio-feature" type="button" data-trailer="trailer-volume-one.mp4"><span class="studio-art studio-contain"><img src="volume-one-cover.webp" alt="ECLIPSE Volume One"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Volume One · Trailer</strong><small class="soon">Coming soon</small></span></button>
+<button class="studio-feature" type="button" data-trailer="trailer-christmas.mp4"><span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas special"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Christmas Special · Trailer</strong><small class="soon">Coming soon</small></span></button>
+</div></div></div>
+
+<div class="viewpanel" id="vw-specials" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>Special Editions</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div>
+<div class="vp-body"><p class="vp-lead">Standalone adventures, seasonal stories and exclusive releases beyond the main ECLIPSE storyline.</p>
+<div class="specials-items two"><button class="special-item" type="button" data-lightbox="winter-poster.webp" data-alt="ECLIPSE A Christmas Special poster">
+      <img src="winter-poster.webp" alt="ECLIPSE A Christmas Special poster">
+      <span><strong>ECLIPSE: A Christmas Special</strong><small>Tap to view poster</small></span>
+    </button>
+    <a class="special-item" href="christmas.html">
+      <img src="winter-book.webp" alt="ECLIPSE Christmas novella cover">
+      <span><strong>Christmas companion book</strong><small>Read the novella</small></span>
+    </a>
+    <button class="special-item movie-special" type="button" data-view="studios">
+      <img src="winter-movie.webp" alt="ECLIPSE Christmas animated movie artwork">
+      <span><strong>Christmas animated movie</strong><small>Coming soon</small></span>
+    </button></div></div></div>
+
+<div class="viewpanel" id="vw-universe" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>The Universe</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div>
+<div class="vp-body"><p class="vp-lead">The characters, places and mysteries that shape the world of ECLIPSE.</p>
+<h3 class="vp-h">Characters</h3>
+<div class="ucard"><strong>Wandile Shaw</strong><p>A student by day, a vigilante by night. He is ECLIPSE.</p></div>
+<div class="ucard"><strong>Oracle</strong><p>The calm, precise voice in Wandile&rsquo;s ear, and his link to the ECLIPSE vehicle.</p></div>
+<h3 class="vp-h">Organisations</h3>
+<div class="ucard"><strong>Meridian</strong><p>A powerful organisation with facilities across Blackthorne City. Its operatives in the Christmas special: Wraith, Silk, Brute and Switch.</p></div>
+<h3 class="vp-h">Places</h3>
+<div class="ucard"><strong>Blackthorne City</strong><p>Where the truth doesn&rsquo;t stay buried; it evolves.</p></div>
+<p class="vp-note">More profiles are coming soon.</p></div></div>
+
+<div id="lb" aria-hidden="true"><button type="button" aria-label="Close">&times;</button><img id="lbimg" alt=""></div>
+<div id="vtoast" role="status"></div>
+<div id="hdim" aria-hidden="true"></div>
 <div class="trailer-modal" id="trailerModal" aria-hidden="true">
   <div class="trailer-dialog" role="dialog" aria-modal="true" aria-label="ECLIPSE trailer player">
     <video id="fullTrailer" playsinline preload="none" aria-label="ECLIPSE official trailer"></video>
@@ -598,9 +644,9 @@ img,video,svg{max-width:100%}
       <input id="videoVolume" class="video-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
     </div>
     <div class="player-center">
-      <button type="button" id="rewindBtn" aria-label="Back 10 seconds" title="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M11 7 4 12l7 5zM20 7l-7 5 7 5z"/><path d="M4 4v4h4"/></svg><small>10</small></button>
+      <button type="button" id="rewindBtn" aria-label="Back 10 seconds" title="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3.6 4v4.4H8"/></svg><small>10</small></button>
       <button type="button" id="playPauseBtn" aria-label="Pause" title="Play/Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg></button>
-      <button type="button" id="forwardBtn" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="m13 7 7 5-7 5zM4 7l7 5-7 5z"/><path d="M20 4v4h-4"/></svg><small>10</small></button>
+      <button type="button" id="forwardBtn" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="M20.4 12a8.4 8.4 0 1 1-2.5-6"/><path d="M20.4 4v4.4H16"/></svg><small>10</small></button>
     </div>
     <div class="player-bottom" id="playerControls">
       <input id="videoSeek" class="video-seek" type="range" min="0" max="1000" value="0" aria-label="Seek video">
@@ -867,8 +913,9 @@ else{prompt('Copy this link',url)}
 .hero-media{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hero-media .heroart,.hero-media .herovideo{cursor:pointer}
 </style>
-</body></html>
-\n<style id="immersiveTrailerPlayer">
+
+<style id="immersiveTrailerPlayer">
+
 /* Immersive, mobile-first trailer player inspired by native full-screen video playback */
 .trailer-modal{position:fixed!important;inset:0!important;z-index:999!important;display:none;align-items:center;justify-content:center;padding:0!important;background:#000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .trailer-modal.open{display:flex!important}
@@ -902,4 +949,97 @@ else{prompt('Copy this link',url)}
  .player-center button:nth-child(2) svg{width:52px;height:52px}
  .player-bottom{left:8%;right:8%;bottom:calc(env(safe-area-inset-bottom,0px) + 34px)}
 }
-</style>\n
+</style>
+
+<style id="eclipse-views">
+button.textlink,button.specials-link{background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.textlink{color:#8fc0ff}
+a.poster-card,a.special-item{text-decoration:none;color:inherit}
+.viewpanel{position:fixed;inset:0;z-index:70;display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#050a14;color:#eaf3ff}
+.viewpanel.open{display:block}
+.vp-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:rgba(5,10,20,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(145,190,255,.18)}
+.vp-bar b{flex:1;font-size:17px}
+.vp-bar button{min-width:40px;height:40px;border-radius:12px;border:1px solid rgba(145,190,255,.3);background:rgba(16,28,48,.8);color:inherit;font:600 16px system-ui,sans-serif;cursor:pointer}
+.vp-body{max-width:760px;margin:0 auto;padding:20px 18px calc(env(safe-area-inset-bottom,0px) + 60px)}
+.vp-lead{color:#c5d4e8;font-size:15px;line-height:1.6;margin:0 0 20px}
+.vp-body .poster-grid{margin:0}
+.vstack{display:grid;gap:18px}
+.studio-feature .soon{color:#ffc65c;font-weight:700;letter-spacing:.04em}
+.studio-feature.ready .soon{color:#8fc0ff}
+.studio-contain img{object-fit:contain;background:radial-gradient(circle at 50% 40%,#10234a,#050a14)}
+.specials-items.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vp-h{font:700 13px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8fc0ff;margin:26px 0 10px}
+.ucard{padding:15px 16px;margin:0 0 10px;border:1px solid rgba(145,190,255,.2);border-radius:14px;background:linear-gradient(145deg,rgba(23,42,67,.9),rgba(10,18,30,.96))}
+.ucard strong{display:block;font-size:17px;margin-bottom:4px}.ucard p{margin:0;color:#c5d4e8;font-size:14px;line-height:1.6}
+.vp-note{color:#8d98c4;font-size:13px;text-align:center;margin:26px 0 0}
+#lb{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.93)}
+#lb.open{display:flex}#lb img{max-width:96vw;max-height:90dvh;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,15,26,.8);color:#fff;font-size:24px}
+#vtoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translate(-50%,20px);z-index:130;max-width:84vw;padding:10px 16px;border-radius:999px;background:rgba(8,15,30,.95);border:1px solid rgba(145,190,255,.4);color:#fff;font:14px system-ui,sans-serif;opacity:0;pointer-events:none;transition:.25s}
+#vtoast.on{opacity:1;transform:translate(-50%,0)}
+#hdim{position:fixed;inset:0;background:#000;pointer-events:none;z-index:2147483000;opacity:0}
+.player-center small{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800;pointer-events:none;padding-top:1px}
+@media(max-height:480px){.player-center{gap:26px}.player-center button{width:40px;height:40px}.player-center button:nth-child(2){width:54px;height:54px}.player-center button:nth-child(2) svg{width:44px;height:44px}.player-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}}
+/* reading themes on the home page */
+.eclh-x{--hb:#f4f7fc;--ht:#14213d;--hm:#5a6784;--hc:#fff;--hl:#cfd8ea}
+.eclh-x body{background:var(--hb)!important;color:var(--ht)}
+.eclh-x #rain{display:none}
+.eclh-x main :is(h2,h3,strong,b,p,small,span,em,i,button.textlink,a.textlink,.specials-link),.eclh-x .viewpanel :is(h3,strong,p,small,b){color:var(--ht)!important;text-shadow:none!important}
+.eclh-x main :is(small,.progress-caption,.specials-copy p,.aboutblock p),.eclh-x .vp-lead,.eclh-x .ucard p,.eclh-x .vp-note{color:var(--hm)!important}
+.eclh-x main :is(.textlink,.specials-link,.section-kicker),.eclh-x .vp-h{color:#1f5fc4!important}
+.eclh-x :is(.poster-card,.studio-feature,.specials-card,.recentcard,.progresscard,.special-item,.ucard,.featureblock){background:var(--hc)!important;border-color:var(--hl)!important;box-shadow:none!important}
+.eclh-x .viewpanel{background:var(--hb)!important;color:var(--ht)}
+.eclh-x .vp-bar{background:var(--hc)!important;border-color:var(--hl)}.eclh-x .vp-bar b,.eclh-x .vp-bar button{color:var(--ht)!important}
+.eclh-x footer,.eclh-x footer a{color:var(--hm)!important}
+</style>
+
+<script id="eclipse-views-js">
+(function(){
+var $=function(i){return document.getElementById(i)},qa=function(s){return [].slice.call(document.querySelectorAll(s))},h=document.documentElement;
+function J(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+var tt;function toast(m){var t=$('vtoast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+/* always open at the top; drop section hashes left over from old links */
+try{history.scrollRestoration='manual'}catch(e){}
+function top(){if(!/^#episode-\d+$/.test(location.hash)){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}scrollTo(0,0)}}
+top();addEventListener('load',function(){top();setTimeout(top,80)});addEventListener('pageshow',function(e){if(e.persisted)top()});
+/* full-screen sections */
+function closeViews(){qa('.viewpanel.open').forEach(function(p){p.classList.remove('open');p.setAttribute('aria-hidden','true')});document.body.style.overflow=''}
+function showView(k){closeViews();var p=$('vw-'+k);if(!p)return;p.classList.add('open');p.setAttribute('aria-hidden','false');p.scrollTop=0;document.body.style.overflow='hidden'}
+function openView(k){showView(k);try{history.pushState({view:k},'','#view-'+k)}catch(e){}}
+function backView(){if(history.state&&history.state.view)history.back();else closeViews()}
+addEventListener('popstate',function(e){var k=e.state&&e.state.view;if(k)showView(k);else closeViews()});
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+var v=t.closest('[data-view]');if(v){e.preventDefault();openView(v.getAttribute('data-view'));return}
+if(t.closest('[data-vback]')){backView();return}
+if(t.closest('[data-aa]')){$('aab').click();return}
+if(t.closest('[data-vol1]')){closeViews();$('heroRead').click();return}
+var lb=t.closest('[data-lightbox]');if(lb){$('lbimg').src=lb.getAttribute('data-lightbox');$('lbimg').alt=lb.getAttribute('data-alt')||'';$('lb').classList.add('open');return}
+if(t.closest('#lb')){$('lb').classList.remove('open');return}
+var tr=t.closest('[data-trailer]');if(tr){if(tr.classList.contains('ready'))playStudio(tr.getAttribute('data-trailer'));else toast('Coming soon');}
+});
+/* studio trailers: show "Watch trailer" once the video file has been uploaded */
+qa('[data-trailer]').forEach(function(c){var f=c.getAttribute('data-trailer');
+try{fetch(f,{method:'HEAD'}).then(function(r){var ct=r.headers.get('content-type')||'';if(r.ok&&/video/i.test(ct)){c.classList.add('ready');c.querySelector('.soon').textContent='Watch trailer'}}).catch(function(){})}catch(e){}});
+var modal=$('trailerModal'),full=$('fullTrailer');
+function playStudio(f){full.src=f;full.load();modal.classList.add('open');modal.classList.remove('controls-hidden');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.muted=false;full.play().catch(function(){});if(innerWidth<=700&&modal.requestFullscreen){modal.requestFullscreen().catch(function(){})}}
+new MutationObserver(function(){if(!modal.classList.contains('open')&&full.getAttribute('src')!=='trailer.mp4'){full.src='trailer.mp4';var v=document.querySelector('.viewpanel.open');document.body.style.overflow=v?'hidden':''}}).observe(modal,{attributes:true,attributeFilter:['class']});
+/* reading settings on the home page */
+var TH={light:{b:'#f4f7fc',t:'#14213d',m:'#5a6784',c:'#ffffff',l:'#cfd8ea'},sepia:{b:'#f2e7cf',t:'#3a2e1c',m:'#7b6b50',c:'#f8efd9',l:'#dccaa3'}};
+function applyHome(){var s=J('ecl-set',{}),p=TH[s.theme||'dark'],sz=+s.size||18,br=s.bright==null?100:+s.bright,st=h.style;
+h.classList.toggle('eclh-x',!!p);if(p){st.setProperty('--hb',p.b);st.setProperty('--ht',p.t);st.setProperty('--hm',p.m);st.setProperty('--hc',p.c);st.setProperty('--hl',p.l)}
+var z=Math.max(.9,Math.min(1.25,sz/18));qa('main,.vp-body').forEach(function(e){e.style.zoom=z});
+$('hdim').style.opacity=String(Math.max(0,Math.min(.6,(100-br)/100)))}
+applyHome();var aa=$('aa');['click','input'].forEach(function(ev){aa.addEventListener(ev,function(){setTimeout(applyHome,0)})});
+addEventListener('storage',applyHome);
+/* reading voice: cycles the same voices the chapter reader uses */
+var ss=('speechSynthesis' in window)?speechSynthesis:null,cands=[];
+var MALE=['Daniel','Oliver','Arthur','Aaron','Evan','Nathan','Tom','Guy','Ryan','Alex','Rishi','Google UK English Male'];
+function vq(v){var s=0,n=v.name;if(/premium/i.test(n))s+=60;if(/enhanced/i.test(n))s+=40;if(/siri/i.test(n))s+=50;if(/neural|natural|online/i.test(n))s+=60;if(v.localService)s+=5;if(MALE.some(function(m){return n.indexOf(m)>-1}))s+=15;return s}
+function pickV(){if(!ss)return;cands=ss.getVoices().filter(function(v){return /^en/i.test(v.lang)}).sort(function(a,b){return vq(b)-vq(a)})}
+pickV();if(ss&&ss.addEventListener)ss.addEventListener('voiceschanged',pickV);
+$('voiceCycle').addEventListener('click',function(){if(!cands.length){pickV()}if(!cands.length){toast('No voices found on this device');return}
+var sv=null;try{sv=localStorage.getItem('vrvoice')}catch(e){}var i=0;cands.forEach(function(v,j){if(v.name===sv)i=j});i=(i+1)%Math.min(cands.length,8);
+try{localStorage.setItem('vrvoice',cands[i].name)}catch(e){}toast('Voice: '+cands[i].name)});
+})();
+</script>
+</body></html>
