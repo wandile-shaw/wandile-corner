@@ -50,7 +50,7 @@ function xk(i){window.__xi=+(i.getAttribute('data-i')||0)}
 function xf(img){var n=img.getAttribute('data-n'),i=img.getAttribute('data-i');
 i=(i===null&&window.__xi!==undefined)?window.__xi:(+i||0)+1;
 if(i<C.length){img.setAttribute('data-i',i);img.src=encodeURI(C[i][0]+n+'.'+C[i][1]);return}
-img.onerror=null;var d=document.createElement('div');d.className='ph';d.textContent='Illustration '+n+' coming soon';img.replaceWith(d)}
+img.onerror=null;var f=img.closest('figure');if(f)f.remove()}
 </script>
 </head><body><main>
 <p class="back"><a href="index.html" target="_top" onclick="if(parent!==window){parent.postMessage('close',location.origin);return false}try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}">&larr; Contents</a></p>
@@ -76,8 +76,6 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>Later, Wandile stood and stretched. "I'm getting some air. Don't finish all the snacks."</p>
 <p>"No promises," said Ethan.</p>
 <figure><img data-n="02" src="xmas-02.jpg" alt="Four friends piled under blankets on a sofa, Christmas lights, snacks everywhere" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
-<p>Illustration 1: The Living Room</p>
-<p>Four friends piled under blankets on a sofa, Christmas lights on the walls, snacks everywhere. Ethan mid-argument holding a crisp, Olivia rolling her eyes, Charlotte smirking, Wandile in a hoodie laughing.</p>
 <p>The cold hit him the moment he stepped outside. It was the clean, sharp kind of cold that makes your breath hang in front of you. Snow lay thick across the lawn and the dark line of trees beyond it, and above them the stars were out in full.</p>
 <p>Wandile let his shoulders drop. For once, nothing needed fixing.</p>
 <p>Then a shooting star slid across the sky.</p>
@@ -86,7 +84,7 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>"...What?" he whispered.</p>
 <p>From somewhere in the dark came a faint sound, thin and silvery and unmistakable. Jingling. Beyond the snow-covered trees, a golden glow pulsed slowly, like a heartbeat.</p>
 <p>Wandile knew he should go back inside. He turned toward the trees instead.</p>
-<h2 id="s2">Part One: The Unexpected Visitor</h2><h3>The Clearing</h3>
+<h3 id="s2" style="margin-top:64px">The Clearing</h3>
 <p>The snow squeaked under his boots as he pushed between the branches. The jingling grew louder. The glow grew warmer. Then the trees opened out into a clearing, and Wandile stopped so suddenly that he nearly tripped over his own feet.</p>
 <p>A sleigh stood in the snow.</p>
 <p>It was a real one, deep red and trimmed with gold, its runners curled like waves. Beside it stood several reindeer, stamping and snorting restlessly, their breath rising in clouds. Lights ran along the sleigh's frame, but they were fading, flickering weakly like a phone on one per cent.</p>
@@ -97,8 +95,6 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>"You're Santa Claus."</p>
 <p>"I get that quite often," said Santa.</p>
 <figure><img data-n="05" src="xmas-05.jpg" alt="Wandile (young man, short curly dark hair, black hoodie, use the book cover as character reference) and Santa face to face in the clearing, " width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
-<p>Illustration 2: The Clearing</p>
-<p>A snowy forest clearing at night. A dimming red-and-gold sleigh, restless reindeer with misty breath, Santa standing calmly beside it. Wandile at the tree line in a hoodie, wide-eyed.</p>
 <p>Wandile looked from Santa to the sleigh, and back again. "This is real."</p>
 <p>"Entirely," said Santa. "And I'm afraid I have a problem."</p>
 <p>He explained it gently, the way a man might describe a leak he was embarrassed to have caused. The sleigh, the reindeer, the long road across the world in a single night: all of it was powered and guided by one thing. The Christmas Star. Tonight it had been stolen.</p>
@@ -109,7 +105,7 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>Santa studied the hoodie with great seriousness.</p>
 <p>"I've seen worse," he said.</p>
 <figure><img data-n="06" src="xmas-06.jpg" alt="Close, funny moment: Santa studying Wandile&#x27;s hoodie with great seriousness, Wandile giving him a flat look" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
-<h2 id="s3">Part One: The Unexpected Visitor</h2><h3>Calling for Backup</h3>
+<h3 id="s3" style="margin-top:64px">Calling for Backup</h3>
 <p>It was a strange thing, Wandile thought, to be asked to save Christmas by the man who ran it. But he knew his limits. He was one person, standing in a field, with no idea where to start.</p>
 <p>So he stepped away from the sleigh, turned his back to the reindeer, and touched the communicator at his wrist.</p>
 <p>"Oracle."</p>
@@ -135,11 +131,9 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>The engine settled into a low purr.</p>
 <p>The headlights stayed on.</p>
 <figure><img data-n="08" src="xmas-08.jpg" alt="The black ECLIPSE car with electric-blue lighting caught mid-drift on icy pavement outside an abandoned warehouse, snow spraying out behind," width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
-<p>Illustration 3: The Drift</p>
-<p>A sleek black futuristic car with glowing electric-blue lines mid-drift across an icy road outside an abandoned warehouse, snow spraying behind it. Dramatic low angle, cartoon speed lines.</p>
 <p>Wandile stepped out, pulled his hood up against the snow, and looked at the dark doorway ahead.</p>
 <p>He had arrived.</p>
-<h2 id="s5">Part Two: Eclipse Joins Christmas</h2><h3>The Thieves</h3>
+<h3 id="s5" style="margin-top:64px">The Thieves</h3>
 <p>Inside the facility, the air was cold and smelled of dust and old machinery. A single case sat on a steel table, humming faintly. Inside it floated a small golden object, giving off a soft light that looked out of place in such a grim room.</p>
 <figure><img data-n="09" src="xmas-09.jpg" alt="Interior of a cold abandoned storage facility: a small golden star glowing inside a steel containment case on a table, dust in the light" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
 <p>Switch leaned over a tablet, eyes flicking across the readings. "The energy output is stable. Whatever this is, it isn't conventional technology."</p>
@@ -162,9 +156,7 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>"I'm afraid I can't do that."</p>
 <p>Brute cracked his knuckles and stepped forward. The air in the room tightened, and everyone understood that the conversation was over.</p>
 <figure><img data-n="10" src="xmas-10.jpg" alt="Standoff in the dim warehouse: Wandile in the doorway, hood up" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
-<p>Illustration 4: The Standoff</p>
-<p>A dim abandoned warehouse. Wandile in the doorway, hood up, calm. Facing him: Brute (huge, impatient), Silk (elegant, smirking), Switch (holding a tablet) and Wraith (tall, still, shadowed). A small golden object glowing in a case on a table between them.</p>
-<h2 id="s6">Part Two: Eclipse Joins Christmas</h2><h3>The Christmas Star</h3>
+<h3 id="s6" style="margin-top:64px">The Christmas Star</h3>
 <p>Brute came first, as Brute always did, head down and arms wide. Wandile waited until the last second and stepped aside. Brute thundered past, missed him by inches, and hit a stack of crates.</p>
 <figure><img data-n="11" src="xmas-11.jpg" alt="Brute charging with arms wide and missing as Wandile sidesteps, crates exploding behind him" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
 <p>Silk was already closing from the other side. Wraith advanced without a sound, every step exact. Within seconds, the four of them had begun to spread out, closing the room around him.</p>
@@ -189,8 +181,6 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>The Star flared. A wave of gold swept through the room, blinding and silent. The Meridian operatives threw their arms across their faces.</p>
 <p>When the light faded, the doorway was empty. Only a few melting footprints in the snow remained, and the sound of an engine fading away into the night.</p>
 <figure><img data-n="14" src="xmas-14.jpg" alt="The ECLIPSE car speeding away from the warehouse through falling snow with a faint golden glow in the cabin, tire tracks and melting footpri" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
-<p>Illustration 5: The Star Rises</p>
-<p>The Christmas Star, a glowing golden star with soft rays, floating up from an open case and flooding a grey warehouse with warm light. Wandile reaching up to catch it, the four thieves shielding their eyes behind him.</p>
 <h2 id="s7">Part Three: Christmas Saved</h2><h3>A Christmas Promise</h3>
 <p>Santa had not moved from the clearing.</p>
 <p>He stood quietly among the reindeer, one hand resting on the nearest one's neck. When he heard the engine, his shoulders eased, just a little.</p>
@@ -203,8 +193,6 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>"You have done something very important tonight," said Santa.</p>
 <p>"I just returned something that was stolen."</p>
 <p>"Sometimes," said Santa, "that is exactly what matters."</p>
-<p>Illustration 6: The Return</p>
-<p>Santa gently placing the glowing Christmas Star into the front of his sleigh. Golden light racing along the runners, calm reindeer, falling snow. Wandile nearby, hood down, smiling a little.</p>
 <p>Santa's gaze drifted to the black car waiting at the edge of the clearing, its blue lights glowing against the snow. "And you have an interesting companion."</p>
 <p>"It's a long story."</p>
 <p>"I have a little time."</p>
@@ -214,7 +202,7 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>Santa climbed into the sleigh and took the reins. The reindeer leaned forward, hooves breaking from the snow, and the sleigh rose, higher and higher, until it was a trail of gold between the stars.</p>
 <figure><img data-n="16" src="xmas-16.jpg" alt="The sleigh rising into the night sky as a trail of gold, a huge moon, Blackthorne City skyline below, Wandile a small figure watching from t" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
 <p>Wandile watched until the last glimmer was gone.</p>
-<h2 id="s8">Part Three: Christmas Saved</h2><h3>Before Morning</h3>
+<h3 id="s8" style="margin-top:64px">Before Morning</h3>
 <p>The house was quiet when he slipped back in.</p>
 <p>The film had long since ended. The snacks had been conquered. Ethan was sprawled across one end of the sofa with his mouth open, Olivia curled against the cushions, Charlotte half-buried under three blankets. None of them had stirred. None of them knew.</p>
 <figure><img data-n="17" src="xmas-17.jpg" alt="Quiet living room after midnight: Ethan sprawled on the sofa, Olivia curled in cushions, Charlotte under blankets, snack wreckage, warm Chri" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
@@ -227,8 +215,6 @@ img.onerror=null;var d=document.createElement('div');d.className='ph';d.textCont
 <p>Outside the window, far away, a faint golden point crossed the sky. He watched it until it disappeared.</p>
 <figure><img data-n="18" src="xmas-18.jpg" alt="Wandile seated among his sleeping friends, looking toward the window where a tiny golden streak crosses a starry sky" width="1200" height="800" loading="lazy" onerror="xf(this)" onload="xk(this)"></figure>
 <p>Then he sat down in the quiet room, among the people he loved, while the Christmas lights glowed on.</p>
-<p>Illustration 7: Home</p>
-<p>Wandile sitting quietly on the living room floor in the glow of Christmas lights, his three friends asleep on the sofa behind him. Through the window, a tiny golden streak crossing a starry sky.</p>
 <p class="end">THE END</p>
 <p class="back" style="text-align:center;margin-top:26px"><a href="index.html" target="_top" onclick="if(parent!==window){parent.postMessage('close',location.origin);return false}try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}">Back to contents</a></p>
 </main>
