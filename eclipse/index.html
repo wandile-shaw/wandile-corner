@@ -769,18 +769,20 @@ else{prompt('Copy this link',url)}
  const weights=[2708,3287,3083,1989,2243,5251,4202,3959,3216,2867,2654,2908,3745,2975,3508,7294], totalWeight=weights.reduce((a,b)=>a+b,0);
  const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
  const pct=n=>{const p=parseFloat(get('ecl-pos-'+n,'NaN'));return Number.isFinite(p)?Math.max(0,Math.min(1,p)):0};
- const lastRaw=Math.max(0,Math.min(16,parseInt(get('ecl-last','0'),10)||0));
- const progress=pct(lastRaw);
- // The last chapter is considered complete only when its stored reading position reaches 97%.
- const completed=lastRaw>=1 && progress>=.97;
- const next=completed?Math.min(16,lastRaw+1):(lastRaw||1);
- const current=lastRaw? (completed && lastRaw===16?16:lastRaw):1;
- const actionChapter=completed && lastRaw===16?16:next;
+ let lastRaw,progress,completed,next,current,actionChapter,startLabel;
  const recentLink=document.getElementById('recentLink');
  const recentTitle=document.getElementById('recentTitle');
  const recentMeta=document.getElementById('recentMeta');
  const recentImg=recentLink.querySelector('img');
- const startLabel=lastRaw===0?'Start Reading · Chapter 1':(completed?(lastRaw===16?'Volume Completed · Read Again':'Start Reading · Chapter '+actionChapter):'Continue Reading · Chapter '+lastRaw);
+ function renderDash(){
+ lastRaw=Math.max(0,Math.min(16,parseInt(get('ecl-last','0'),10)||0));
+ progress=pct(lastRaw);
+ // The last chapter is considered complete only when its stored reading position reaches 97%.
+ completed=lastRaw>=1 && progress>=.97;
+ next=completed?Math.min(16,lastRaw+1):(lastRaw||1);
+ current=lastRaw? (completed && lastRaw===16?16:lastRaw):1;
+ actionChapter=completed && lastRaw===16?16:next;
+ startLabel=lastRaw===0?'Start Reading · Chapter 1':(completed?(lastRaw===16?'Volume Completed · Read Again':'Start Reading · Chapter '+actionChapter):'Continue Reading · Chapter '+lastRaw);
  recentTitle.textContent=lastRaw===0?'The Other Life':(completed?(lastRaw===16?'The Last Move':names[actionChapter]):names[lastRaw]);
  recentMeta.textContent=startLabel;
  recentImg.src='t-'+(lastRaw===0?1:(completed?Math.min(16,lastRaw+1):lastRaw))+'.jpg';
@@ -788,13 +790,14 @@ else{prompt('Copy this link',url)}
  recentLink.setAttribute('aria-label',startLabel+' — '+recentTitle.textContent);
  const recentStrong=recentLink.querySelector('strong'); if(recentStrong)recentStrong.textContent='→';
  document.getElementById('recentProgress').style.width=(progress*100)+'%';
- window.eclRefreshDashboard=function(){location.reload()};
  // Overall progress is weighted by each chapter's actual text length, not by how many chapters were opened.
  let weighted=0;for(let i=1;i<=16;i++)weighted+=weights[i-1]*pct(i);
  const overall=Math.round(weighted/totalWeight*100);
  document.getElementById('progressPercent').textContent=overall+'%';document.getElementById('overallProgress').style.width=overall+'%';
  document.getElementById('progressLabel').textContent=overall>=100?'Volume One completed':(overall?'Volume One in progress':'Start your journey');
  document.getElementById('progressDetail').textContent=overall?'Your reading position is saved on this device across Volume One.':'Open a chapter to begin. Your reading position is saved on this device.';
+ }
+ renderDash();window.eclRefreshDashboard=renderDash;
  // Chapter picker: Read Volume One always opens the chapter list.
  const picker=document.getElementById('chapterPicker'), list=document.getElementById('pickerList');
  const chapterTitles=names.slice(1,17);
