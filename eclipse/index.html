@@ -470,7 +470,7 @@ img,video,svg{max-width:100%}
 <section class="streamhero christmas-hero" id="home" aria-label="ECLIPSE Christmas featured title">
   <div class="hero-media">
     <img class="heroart" src="christmas-hero.webp" alt="Eclipse overlooking snowy Blackthorne City at Christmas">
-    <video class="herovideo" id="heroVideo" muted playsinline preload="none" poster="christmas-hero.webp" aria-label="ECLIPSE trailer preview"></video>
+    <video class="herovideo" id="heroVideo" muted playsinline preload="none" aria-label="ECLIPSE trailer preview"></video>
     <button class="preview-volume" id="previewVolume" type="button" aria-label="Turn preview sound on" aria-pressed="false">
       <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/><path class="mute-slash" d="M4 4l16 16"/></svg>
     </button>
@@ -486,6 +486,7 @@ img,video,svg{max-width:100%}
     <p class="universe-label">THE UNIVERSE</p>
     <p class="genre">ACTION <span>•</span> MYSTERY <span>•</span> SUPERHERO</p>
     <p class="tagline">A student by day. A vigilante by night. In Blackthorne City, the truth doesn't stay buried — it evolves.</p>
+    <p class="slide-tag" id="slideTag"></p>
     <div class="herobuttons">
       <button class="primarybtn" type="button" id="heroRead">▣ &nbsp; Read Volume One</button>
       <button class="secondarybtn" id="watchTrailer" type="button">▶ &nbsp; Watch Trailer</button>
@@ -528,10 +529,13 @@ img,video,svg{max-width:100%}
 
 <section class="shelf-section" id="studios">
   <div class="section-heading"><h2>ECLIPSE Studios</h2><button type="button" class="textlink" data-view="studios">View all <span>→</span></button></div>
-  <button class="studio-feature" type="button" id="studioTrailer">
-    <span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas animated movie artwork"><span class="play-overlay">▶</span></span>
-    <span class="studio-copy"><strong>Watch the Christmas special</strong><small>Discover the cinematic world of ECLIPSE.</small></span>
-  </button>
+  <div class="studio-carousel" id="studioCar" aria-roledescription="carousel" aria-label="ECLIPSE trailers">
+    <div class="sc-track" id="scTrack">
+      <button class="studio-feature sc-slide" type="button" data-trailer="trailer-christmas.mov"><span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas Special"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>The Night Before Christmas</strong><small class="soon">Coming soon</small></span></button>
+      <button class="studio-feature sc-slide" type="button" data-trailer="trailer-volume-one.mp4"><span class="studio-art"><img data-lands="volume-one-landscape" alt="ECLIPSE Volume One"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>ECLIPSE: Volume One</strong><small class="soon">Coming soon</small></span></button>
+    </div>
+    <div class="sc-dots" id="scDots"></div>
+  </div>
 </section>
 
 <section class="specials-card" id="specials">
@@ -599,7 +603,7 @@ img,video,svg{max-width:100%}
 <div class="viewpanel" id="vw-studios" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>ECLIPSE Studios</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div>
 <div class="vp-body"><p class="vp-lead">Trailers and films from the world of ECLIPSE.</p>
 <div class="vstack">
-<button class="studio-feature" type="button" data-trailer="trailer-volume-one.mp4"><span class="studio-art studio-contain"><img src="volume-one-cover.webp" alt="ECLIPSE Volume One"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Volume One · Trailer</strong><small class="soon">Coming soon</small></span></button>
+<button class="studio-feature" type="button" data-trailer="trailer-volume-one.mp4"><span class="studio-art"><img data-lands="volume-one-landscape" alt="ECLIPSE Volume One"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Volume One · Trailer</strong><small class="soon">Coming soon</small></span></button>
 <button class="studio-feature" type="button" data-trailer="trailer-christmas.mov"><span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas special"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Christmas Special · Trailer</strong><small class="soon">Coming soon</small></span></button>
 </div></div></div>
 
@@ -835,13 +839,12 @@ else{prompt('Copy this link',url)}
  function stopAllPlayback(){clearTimeout(previewTimer);video.pause();full.pause();hero.classList.remove('video-on');try{video.currentTime=0}catch(e){}}
  function playPreview(){if(!trailerReady||modal.classList.contains('open')||document.visibilityState!=='visible')return;hero.classList.add('video-on');video.muted=!previewSound;video.controls=false;try{video.currentTime=0}catch(e){}video.play().catch(()=>hero.classList.remove('video-on'));clearTimeout(previewTimer);previewTimer=setTimeout(()=>{stopPreview();if(document.visibilityState==='visible')setTimeout(playPreview,5000)},12000)}
  previewVolume.addEventListener('click',()=>{setPreviewSound(!previewSound);if(hero.classList.contains('video-on'))video.muted=!previewSound});
- const heroMedia=document.querySelector('.hero-media');if(heroMedia){heroMedia.style.cursor='pointer';heroMedia.addEventListener('click',e=>{if(e.target.closest('#previewVolume'))return;openTrailer()});}
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')stopAllPlayback()});
  window.addEventListener('pagehide',stopAllPlayback);
  window.addEventListener('blur',()=>{if(!modal.classList.contains('open'))stopAllPlayback()});
  function openTrailer(){if(!trailerReady){document.getElementById('previewHint').textContent='Add the separate trailer file as /eclipse/trailer.mp4 to activate playback.';return}stopPreview();modal.classList.add('open');modal.classList.remove('controls-hidden');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.currentTime=0;full.muted=false;full.play().catch(()=>{});if(window.innerWidth<=700&&modal.requestFullscreen){modal.requestFullscreen().catch(()=>{});} }
  function closeTrailer(){stopAllPlayback();modal.classList.remove('open','controls-hidden');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}}
- document.getElementById('watchTrailer').addEventListener('click',openTrailer);document.getElementById('closeTrailer').addEventListener('click',closeTrailer);
+ document.getElementById('closeTrailer').addEventListener('click',closeTrailer);
  modal.addEventListener('click',e=>{if(e.target===modal)closeTrailer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeTrailer()});
  // Tapping the video area toggles the overlay controls, like a streaming player.
  let controlsTimer=null;const controlLayers=()=>modal.querySelectorAll('.player-top,.player-center,.player-bottom');
@@ -853,7 +856,6 @@ else{prompt('Copy this link',url)}
  modal.addEventListener('click',e=>{if(e.target===modal||e.target===full){if(modal.classList.contains('controls-hidden'))showControls();else{clearTimeout(controlsTimer);modal.classList.add('controls-hidden')}}});
  full.addEventListener('play',()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});
  full.addEventListener('pause',()=>{try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}});
- setupTrailer();
 })();
 </script>
 
@@ -996,6 +998,18 @@ a.poster-card,a.special-item{text-decoration:none;color:inherit}
 .eclh-x footer,.eclh-x footer a{color:var(--hm)!important}
 </style>
 
+<style id="eclipse-carousel">
+.slide-tag{margin:14px 0 0;font:700 12px system-ui,sans-serif;letter-spacing:.24em;color:#ffc65c}
+.studio-carousel{position:relative}
+.sc-track{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sc-track::-webkit-scrollbar{display:none}
+.sc-slide{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.studio-feature .studio-art{display:block;aspect-ratio:16/9;overflow:hidden}
+.studio-feature .studio-art img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.sc-dots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(145,190,255,.35);transition:.25s}
+.sc-dots button.on{width:22px;border-radius:6px;background:#8fc0ff}
+</style>
 <script id="eclipse-views-js">
 (function(){
 var $=function(i){return document.getElementById(i)},qa=function(s){return [].slice.call(document.querySelectorAll(s))},h=document.documentElement;
@@ -1021,11 +1035,11 @@ if(t.closest('#lb')){$('lb').classList.remove('open');return}
 var tr=t.closest('[data-trailer]');if(tr){if(tr.classList.contains('ready'))playStudio(tr.getAttribute('data-trailer'));else toast('Coming soon');}
 });
 /* studio trailers: show "Watch trailer" once the video file has been uploaded */
-qa('[data-trailer]').forEach(function(c){var f=c.getAttribute('data-trailer'),m=f.match(/\.(\w+)$/),ex=m?m[1]:'',base=f.slice(0,f.length-ex.length),L=[f];[ex.toLowerCase(),ex.toUpperCase()].forEach(function(e){if(L.indexOf(base+e)<0)L.push(base+e)});
+qa('[data-trailer]').forEach(function(c){var f=c.getAttribute('data-trailer'),m=f.match(/\.(\w+)$/),ex=m?m[1]:'',base=f.slice(0,f.length-ex.length),L=[f];[ex.toLowerCase(),ex.toUpperCase(),'mp4','MP4','mov','MOV'].forEach(function(e){if(L.indexOf(base+e)<0)L.push(base+e)});
 (function next(i){if(i>=L.length)return;try{fetch(L[i],{method:'HEAD'}).then(function(r){var ct=r.headers.get('content-type')||'';if(r.ok&&/video/i.test(ct)){c.setAttribute('data-trailer',L[i]);c.classList.add('ready');c.querySelector('.soon').textContent='Watch trailer'}else next(i+1)}).catch(function(){next(i+1)})}catch(e){}})(0)});
 var modal=$('trailerModal'),full=$('fullTrailer');
 function playStudio(f){full.src=f;full.load();modal.classList.add('open');modal.classList.remove('controls-hidden');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.muted=false;full.play().catch(function(){});if(innerWidth<=700&&modal.requestFullscreen){modal.requestFullscreen().catch(function(){})}}
-new MutationObserver(function(){if(!modal.classList.contains('open')&&full.getAttribute('src')!=='trailer.mp4'){full.src='trailer.mp4';var v=document.querySelector('.viewpanel.open');document.body.style.overflow=v?'hidden':''}}).observe(modal,{attributes:true,attributeFilter:['class']});
+new MutationObserver(function(){if(!modal.classList.contains('open')){var v=document.querySelector('.viewpanel.open');document.body.style.overflow=v?'hidden':'';if(window.__heroResume)window.__heroResume()}}).observe(modal,{attributes:true,attributeFilter:['class']});
 /* reading settings on the home page */
 var TH={light:{b:'#f4f7fc',t:'#14213d',m:'#5a6784',c:'#ffffff',l:'#cfd8ea'},sepia:{b:'#f2e7cf',t:'#3a2e1c',m:'#7b6b50',c:'#f8efd9',l:'#dccaa3'}};
 function applyHome(){var s=J('ecl-set',{}),p=TH[s.theme||'dark'],sz=+s.size||18,br=s.bright==null?100:+s.bright,st=h.style;
@@ -1043,6 +1057,48 @@ pickV();if(ss&&ss.addEventListener)ss.addEventListener('voiceschanged',pickV);
 $('voiceCycle').addEventListener('click',function(){if(!cands.length){pickV()}if(!cands.length){toast('No voices found on this device');return}
 var sv=null;try{sv=localStorage.getItem('vrvoice')}catch(e){}var i=0;cands.forEach(function(v,j){if(v.name===sv)i=j});i=(i+1)%Math.min(cands.length,8);
 try{localStorage.setItem('vrvoice',cands[i].name)}catch(e){}toast('Voice: '+cands[i].name)});
+
+/* landscape artwork with automatic file-name fallbacks */
+var EX=['webp','jpg','jpeg','png','WEBP','JPG','JPEG','PNG'];
+function lands(base){return EX.map(function(e){return base+'.'+e}).concat(['volume-one-cover.webp'])}
+function setArt(img,list){var i=0;img.onerror=function(){i++;if(i<list.length)img.src=list[i];else img.onerror=null};img.src=list[0]}
+qa('img[data-lands]').forEach(function(im){setArt(im,lands(im.getAttribute('data-lands')))});
+/* studio carousel: auto-advance every 5s, swipe, tap to watch */
+var tk=$('scTrack'),sl=qa('.sc-slide'),dots=$('scDots'),ci=0,ct,sT;
+sl.forEach(function(x,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show trailer '+(i+1));d.onclick=function(){go(i);auto()};dots.appendChild(d)});
+function go(i){ci=i;tk.scrollTo({left:sl[i].offsetLeft,behavior:'smooth'})}
+function upd(){var b=0,m=1e9;sl.forEach(function(x,i){var d=Math.abs(x.offsetLeft-tk.scrollLeft);if(d<m){m=d;b=i}});ci=b;[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===b)})}
+tk.addEventListener('scroll',function(){clearTimeout(sT);sT=setTimeout(upd,60)},{passive:true});addEventListener('resize',upd);upd();
+function auto(){clearInterval(ct);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;ct=setInterval(function(){if(document.hidden||modal.classList.contains('open')||document.querySelector('.viewpanel.open'))return;go((ci+1)%sl.length)},5000)}
+['pointerdown','touchstart'].forEach(function(ev){tk.addEventListener(ev,function(){clearInterval(ct)},{passive:true})});
+['pointerup','touchend','pointercancel'].forEach(function(ev){tk.addEventListener(ev,function(){setTimeout(auto,1500)},{passive:true})});auto();
+/* hero: cover for 5s, then the trailer preview, then the next title */
+var hv=$('heroVideo'),hart=document.querySelector('.heroart'),hero=document.querySelector('.streamhero'),tag=$('slideTag'),rb=$('heroRead'),pv=$('previewVolume'),idx=0,tm=[];
+var SL=[{tag:'VOLUME ONE',art:lands('volume-one-landscape'),vids:['trailer-volume-one.mp4','trailer-volume-one.MP4','trailer.mp4'],label:'Read Volume One',url:null},
+{tag:'CHRISTMAS SPECIAL',art:['christmas-hero.webp'],vids:['trailer-christmas.mov','trailer-christmas.MOV','trailer-christmas.mp4','trailer-christmas.MP4'],label:'Read the Christmas Book',url:'christmas.html'}];
+function probe(list){return list.reduce(function(p,f){return p.then(function(f0){if(f0)return f0;return fetch(f,{method:'HEAD'}).then(function(r){return(r.ok&&/video/i.test(r.headers.get('content-type')||''))?f:null}).catch(function(){return null})})},Promise.resolve(null))}
+function clr(){tm.forEach(clearTimeout);tm=[]}
+function snd(){return pv.classList.contains('sound-on')}
+function startSlide(i){clr();idx=i;var x=SL[i];hero.classList.remove('video-on');try{hv.pause()}catch(e){}
+setArt(hart,x.art);tag.textContent=x.tag;rb.innerHTML='\u25A3 &nbsp; '+x.label;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+tm.push(setTimeout(function(){preview(x)},5000))}
+function nextSlide(){startSlide((idx+1)%SL.length)}
+function preview(x){if(document.hidden||modal.classList.contains('open'))return;
+if(!x.src){tm.push(setTimeout(nextSlide,5000));return}
+hv.src=x.src;hv.muted=!snd();try{hv.currentTime=0}catch(e){}
+var pr=hv.play();if(pr&&pr.then)pr.then(function(){hero.classList.add('video-on')}).catch(function(){nextSlide()});else hero.classList.add('video-on');
+tm.push(setTimeout(nextSlide,12000))}
+hv.addEventListener('ended',function(){if(hero.classList.contains('video-on'))nextSlide()});
+hv.addEventListener('error',function(){if(hv.getAttribute('src'))nextSlide()});
+function openCurrent(){var x=SL[idx];if(!x.src){toast('Trailer coming soon');return}clr();hero.classList.remove('video-on');try{hv.pause()}catch(e){}playStudio(x.src)}
+$('watchTrailer').addEventListener('click',openCurrent);
+var hm=document.querySelector('.hero-media');if(hm){hm.style.cursor='pointer';hm.addEventListener('click',function(e){if(e.target.closest('#previewVolume'))return;openCurrent()})}
+rb.addEventListener('click',function(e){if(e.isTrusted&&SL[idx].url){e.stopImmediatePropagation();e.preventDefault();location.href=SL[idx].url}},true);
+document.addEventListener('visibilitychange',function(){if(document.hidden)clr();else if(!modal.classList.contains('open'))startSlide(idx)});
+window.__heroResume=function(){if(!document.hidden)startSlide(idx)};
+startSlide(0);
+Promise.all(SL.map(function(x){return probe(x.vids).then(function(f){x.src=f})}));
 })();
 </script>
 </body></html>
