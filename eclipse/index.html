@@ -561,6 +561,11 @@ img,video,svg{max-width:100%}
   </div>
 </section>
 
+<section class="shelf-section" id="games">
+  <div class="section-heading"><h2>Games</h2><button type="button" class="textlink" data-view="games">View all <span>→</span></button></div>
+  <div class="poster-grid"><button class="poster-card" type="button" data-view="quiz"><div class="coming-art"><span>?</span></div><span class="poster-copy"><strong>Which Character Are You?</strong><small>Personality quiz</small></span></button><button class="poster-card" type="button" data-view="trivia"><div class="coming-art"><span>&#9733;</span></div><span class="poster-copy"><strong>ECLIPSE Trivia</strong><small>10 questions</small></span></button><button class="poster-card" type="button" data-view="story"><div class="coming-art"><span>&#9654;</span></div><span class="poster-copy"><strong>The Night Before Christmas</strong><small>Story-choice game</small></span></button></div>
+</section>
+
 <section class="featureblock aboutblock" id="about">
   <h2>The Universe</h2>
   <p>Explore the characters, places, stories and mysteries that shape the world of ECLIPSE.</p>
@@ -633,6 +638,10 @@ img,video,svg{max-width:100%}
 <div class="ucard"><strong>Blackthorne City</strong><p>Where the truth doesn&rsquo;t stay buried; it evolves.</p></div>
 <p class="vp-note">More profiles are coming soon.</p></div></div>
 
+<div class="viewpanel" id="vw-games" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>Games</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div><div class="vp-body"><p class="vp-lead">Test your knowledge of the world of ECLIPSE.</p><div class="poster-grid"><button class="poster-card" type="button" data-view="quiz"><div class="coming-art"><span>?</span></div><span class="poster-copy"><strong>Which Character Are You?</strong><small>Personality quiz</small></span></button><button class="poster-card" type="button" data-view="trivia"><div class="coming-art"><span>&#9733;</span></div><span class="poster-copy"><strong>ECLIPSE Trivia</strong><small>10 questions</small></span></button><button class="poster-card" type="button" data-view="story"><div class="coming-art"><span>&#9654;</span></div><span class="poster-copy"><strong>The Night Before Christmas</strong><small>Story-choice game</small></span></button></div></div></div>
+<div class="viewpanel" id="vw-quiz" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>Which Character Are You?</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div><div class="vp-body"><div class="gwrap" id="g-quiz"></div></div></div>
+<div class="viewpanel" id="vw-trivia" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>ECLIPSE Trivia</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div><div class="vp-body"><div class="gwrap" id="g-trivia"></div></div></div>
+<div class="viewpanel" id="vw-story" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>The Night Before Christmas</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div><div class="vp-body"><div class="gwrap" id="g-story"></div></div></div>
 <div id="lb" aria-hidden="true"><button type="button" aria-label="Close">&times;</button><img id="lbimg" alt=""></div>
 <div id="vtoast" role="status"></div>
 <div id="hdim" aria-hidden="true"></div>
@@ -1013,6 +1022,19 @@ a.poster-card,a.special-item{text-decoration:none;color:inherit}
 .hero-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.4);transition:.25s}
 .hero-dots button.on{width:22px;border-radius:6px;background:#ffc65c}
 .streamhero{touch-action:pan-y}
+.gwrap{max-width:560px;margin:0 auto}
+.gprog{font:700 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8fc0ff;margin:0 0 8px}
+.gq{font:700 20px/1.4 system-ui,sans-serif;margin:0 0 16px}
+.gp{font-size:16px;line-height:1.7;margin:0 0 20px;color:inherit}
+.gopt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;border-radius:14px;border:1px solid rgba(145,190,255,.3);background:rgba(16,28,48,.85);color:inherit;font:16px/1.4 system-ui,sans-serif;cursor:pointer}
+.gopt.ok{border-color:#59d68c;background:rgba(40,120,70,.35)}.gopt.no{border-color:#ff7b7b;background:rgba(140,40,40,.3)}
+.gbtn{display:inline-block;margin:6px 8px 0 0;padding:13px 22px;border-radius:999px;border:0;background:#1f6fff;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+.gbtn.alt{background:transparent;border:1px solid rgba(145,190,255,.45);color:inherit}
+.rimg{position:relative;width:min(70%,280px);aspect-ratio:4/5;margin:0 auto 18px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#16335f,#050a14);display:grid;place-items:center;font:700 96px system-ui,sans-serif;color:#8fc0ff}
+.rimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt{font:700 26px/1.25 system-ui,sans-serif;margin:0 0 12px;text-align:center}.gc{text-align:center;color:#c5d4e8;font-size:15px;margin:0 0 16px}
+.eclh-x .gopt{background:var(--hc)!important;color:var(--ht)!important;border-color:var(--hl)!important}.eclh-x .gq,.eclh-x .gp,.eclh-x .gt{color:var(--ht)!important}.eclh-x .gc{color:var(--hm)!important}
+
 </style>
 <script id="eclipse-views-js">
 (function(){
@@ -1026,7 +1048,7 @@ var ret=null;try{ret=sessionStorage.getItem('ecl-return')}catch(e){}
 if((nav==='reload'||nav==='navigate')&&ret!=='1'){try{sessionStorage.removeItem('ecl-view');sessionStorage.setItem('ecl-home-y','0')}catch(e){}top();addEventListener('load',function(){top();setTimeout(top,100);setTimeout(top,400)})}
 /* full-screen sections */
 var vy=null;function closeViews(restore){setTimeout(function(){if(window.__heroSync)window.__heroSync()},0);var was=qa('.viewpanel.open').length;qa('.viewpanel.open').forEach(function(p){p.classList.remove('open');p.setAttribute('aria-hidden','true')});document.body.style.overflow='';if(restore&&was&&vy!==null){scrollTo(0,vy);vy=null}}
-function showView(k){if(!qa('.viewpanel.open').length)vy=pageYOffset;closeViews();setTimeout(function(){if(window.__heroSync)window.__heroSync()},0);var p=$('vw-'+k);if(!p)return;p.classList.add('open');p.setAttribute('aria-hidden','false');p.scrollTop=0;document.body.style.overflow='hidden'}
+function showView(k){if(!qa('.viewpanel.open').length)vy=pageYOffset;closeViews();setTimeout(function(){if(window.__heroSync)window.__heroSync()},0);var p=$('vw-'+k);if(!p)return;p.classList.add('open');p.setAttribute('aria-hidden','false');p.scrollTop=0;document.body.style.overflow='hidden';if(window.__gameInit)window.__gameInit(k)}
 function openView(k){showView(k);try{history.pushState({view:k},'','#view-'+k)}catch(e){}}
 function backView(){if(history.state&&history.state.view)history.back();else closeViews(true)}
 addEventListener('popstate',function(e){var k=e.state&&e.state.view;if(k)showView(k);else closeViews(true)});
@@ -1114,6 +1136,69 @@ var sx=0,sy=0;hero.addEventListener('touchstart',function(e){sx=e.touches[0].cli
 hero.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){swipedAt=Date.now();startSlide((idx+(dx<0?1:SL.length-1))%SL.length)}},{passive:true});
 startSlide(0);
 Promise.all(SL.map(function(x){return probe(x.vids).then(function(f){x.src=f})}));
+
+
+/* ---------- games ---------- */
+function gh(k,h){$('g-'+k).innerHTML=h}
+function gdone(img,id){var L=['jpg','png','webp','jpeg','JPG','PNG','WEBP'],i=0;img.onerror=function(){i++;if(i<L.length)img.src='char-'+id+'.'+L[i];else{img.onerror=null;img.style.display='none'}};img.src='char-'+id+'.'+L[0]}
+var CH={W:['Wandile / ECLIPSE','wandile','Calm, observant and quietly determined. You think before you act, keep your humour dry, and protect the people you care about.'],
+O:['Oracle','oracle','Analytical, precise and dependable. You solve problems with logic, say exactly what you mean, and stay loyal to the mission.'],
+E:['Ethan','ethan','Playful, outgoing and always joking. You bring the energy, tease your friends, and make awkward moments better.'],
+L:['Olivia','olivia','Thoughtful, warm and sharp-eyed. You notice what others miss, speak honestly, and keep the group grounded.'],
+C:['Charlotte','charlotte','Cheerful, friendly and openly expressive. You bring warmth wherever you go and keep the group close.'],
+R:['Wraith','wraith','Quiet, patient and calculating. You study everything first and let silence do the talking.'],
+S:['Silk','silk','Smooth, persuasive and always three steps ahead. You read people easily and rarely show your hand.'],
+B:['Brute','brute','Blunt, bold and action first. You don’t wait around when something needs doing.'],
+T:['Switch','switch','Composed, technical and strategic. You trust systems, stay calm under pressure, and plan every move.']};
+var QZ=[["Something unexpected happens right in front of you. You…",[["Make a joke to ease the tension","EC"],["Watch closely and say nothing yet","RL"],["Work out what’s happening, step by step","OT"],["Step in right away","BW"]]],
+["Your ideal role in a team is…",[["The one who keeps everyone smiling","CE"],["The planner with a backup plan","TO"],["The one who spots what others miss","LW"],["The one who talks the opponent into a corner","SR"]]],
+["How would your friends describe your humour?",[["Loud and cheeky","EB"],["Dry and understated","WO"],["Warm and playful","CL"],["Rare, but sharp","RS"]]],
+["Someone is in trouble. You…",[["Protect them, no questions asked","WB"],["Find the fastest solution","OT"],["Stay with them and keep them calm","CL"],["Quietly arrange things so it works out","SR"]]],
+["Pick a superpower.",[["Seeing every detail","LR"],["Instant analysis of anything","OT"],["Persuading anyone","SE"],["Unstoppable strength","BW"]]],
+["Your perfect Saturday?",[["Out with friends, loud and laughing","EC"],["Tinkering with tech or a puzzle","TO"],["A quiet walk, thinking it all through","WR"],["A tough challenge: sport, training or a fight","BL"]]],
+["What matters most to you?",[["Loyalty","WO"],["Honesty","LC"],["Winning","SB"],["Being prepared","TR"]]]];
+var qi=0,qs={};
+function quizStart(){qi=0;qs={};quizQ()}
+function quizQ(){var q=QZ[qi],h='<p class="gprog">Question '+(qi+1)+' of '+QZ.length+'</p><p class="gq">'+q[0]+'</p>';q[1].forEach(function(o,i){h+='<button class="gopt" data-g="qa" data-i="'+i+'">'+o[0]+'</button>'});gh('quiz',h)}
+function quizEnd(){var b='W',m=-1;Object.keys(CH).forEach(function(k){if((qs[k]||0)>m){m=qs[k]||0;b=k}});var c=CH[b];
+gh('quiz','<p class="gprog" style="text-align:center">You are…</p><div class="rimg"><span>'+c[0].charAt(0)+'</span><img alt="'+c[0]+'"></div><p class="gt">'+c[0]+'</p><p class="gc">'+c[2]+'</p><div style="text-align:center"><button class="gbtn" data-g="qr">Take it again</button></div>');gdone($('g-quiz').querySelector('img'),c[1])}
+var TQ=[["Who is the voice in Wandile’s ear?","Oracle",["Switch","Silk","Adrian"]],
+["What does Santa lose in the Christmas special?","The Christmas Star",["His sleigh","His list","A reindeer"]],
+["Which organisation took the Star?","Meridian",["Blackthorne University","The Foundry","Riverdale Civic"]],
+["Who monitors the containment case from the side terminal?","Switch",["Brute","Wraith","Silk"]],
+["Which Meridian operative is blunt and attacks first?","Brute",["Wraith","Silk","Switch"]],
+["Which operative is quiet, patient and studies opponents?","Wraith",["Brute","Silk","Switch"]],
+["How does Wandile arrive at the Meridian facility?","A controlled drift in the ECLIPSE vehicle",["On foot through the snow","By sleigh","By helicopter"]],
+["Who tells Wandile “You are home”?","Oracle",["Santa","Olivia","Ethan"]],
+["Who says it “wasn’t even a holiday movie”?","Olivia",["Ethan","Wandile","Santa"]],
+["What lights up the room when Wandile opens the case?","The Christmas Star’s golden glow",["Sparks from the terminal","The ECLIPSE headlights","Switch’s tablet"]]];
+var ti=0,ts=0,tqs=[];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function triStart(){ti=0;ts=0;tqs=sh(TQ).map(function(q){return[q[0],q[1],sh([q[1]].concat(q[2]))]});triQ()}
+function triQ(){var q=tqs[ti],h='<p class="gprog">Question '+(ti+1)+' of '+tqs.length+' · Score '+ts+'</p><p class="gq">'+q[0]+'</p>';q[2].forEach(function(o,i){h+='<button class="gopt" data-g="ta" data-i="'+i+'">'+o+'</button>'});gh('trivia',h)}
+function triEnd(){var r=ts>=10?'True ECLIPSE':ts>=7?'Meridian Insider':ts>=4?'Meridian Watcher':'Rookie Reader';gh('trivia','<p class="gprog" style="text-align:center">Your rank</p><p class="gt">'+r+'</p><p class="gc">You scored '+ts+' out of '+tqs.length+'.</p><div style="text-align:center"><button class="gbtn" data-g="tr">Play again</button></div>')}
+var N={s0:["Christmas Eve. The movie is still playing and your friends are buried in snacks. You step outside for some air, and a golden light drops behind the trees, trailing a faint jingle.",[["Follow the golden light","s1"],["Tell your friends first","sf"]]],
+sf:["Ethan swears it’s fireworks. Olivia says the glow looked wrong for fireworks. Charlotte is already hunting for her coat.",[["Slip out quietly","s1"],["Bring everyone along","e3"]]],
+s1:["In a snowy clearing stand a sleigh, restless reindeer and Santa himself. His Christmas Star has been stolen, and without it he can’t finish his journey. “I was rather hoping you might help me.”",[["Call Oracle for a trace","s2"],["Rush to Meridian alone","sr"]]],
+sr:["You race off with no plan. The facility is dark, and four figures are already watching the door: Wraith, Silk, Brute and Switch. Oracle’s voice crackles in: “May I suggest a plan?”",[["Listen to Oracle","s2"],["Charge in anyway","e2"]]],
+s2:["Oracle traces the golden signal to an abandoned Meridian storage facility. The black ECLIPSE vehicle is waiting.",[["Sneak in quietly","s3"],["Arrive with a dramatic drift","sd"]]],
+s3:["You slip inside unseen. Switch is studying the Star in its containment case while Wraith watches without a word. Oracle whispers: “The case is wired to the side terminal.”",[["Reach the terminal and unlock the case","e1"],["Step out and confront them","sd"]]],
+sd:["Everyone inside knows you’re here. Brute thunders towards you, Silk circles, and Wraith closes in. Oracle: “Your available routes are becoming limited.”",[["Dodge, slip past and hit the terminal","e1"],["Take on all four head-on","e2"]]],
+e1:["Christmas Saved","The case clicks open and the Star rises, filling the room with golden light. You catch it and slip away before Meridian can react. Santa fits it back into the sleigh, the bells ring, and the sleigh climbs into the night. When you get home, your friends are still asleep on the sofa."],
+e2:["A Late Delivery","It turns into a long, noisy fight. You get the Star back in the end, but the Meridian crew slip away and Santa’s sleigh leaves hours late. Christmas still arrives, just not on time. Next time, try a plan."],
+e3:["The Sleepy Secret","Santa raises an eyebrow at the extra visitors. Three friends stare at a real sleigh. Then he lifts a glove and a sprinkle of starlight settles over them. They wake on the sofa with the warm feeling of a very good dream. Your secret is safe, but the Star will have to wait for another try."]};
+var seen=[];try{seen=JSON.parse(localStorage.getItem('ecl-endings'))||[]}catch(e){}
+function stStart(){stGo('s0')}
+function stGo(id){var n=N[id];if(id.charAt(0)==='e'){if(seen.indexOf(id)<0){seen.push(id);try{localStorage.setItem('ecl-endings',JSON.stringify(seen))}catch(e){}}
+gh('story','<p class="gprog" style="text-align:center">Ending</p><p class="gt">'+n[0]+'</p><p class="gp">'+n[1]+'</p><p class="gc">Endings found: '+seen.length+' of 3</p><div style="text-align:center"><button class="gbtn" data-g="sr">Play again</button></div>');return}
+var h='<p class="gp">'+n[0]+'</p>';n[1].forEach(function(c){h+='<button class="gopt" data-g="sg" data-i="'+c[1]+'">'+c[0]+'</button>'});gh('story',h)}
+window.__gameInit=function(k){if(k==='quiz')quizStart();else if(k==='trivia')triStart();else if(k==='story')stStart()};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;var g=b.getAttribute('data-g'),i=b.getAttribute('data-i');
+if(g==='qa'){QZ[qi][1][+i][1].split('').forEach(function(c){qs[c]=(qs[c]||0)+1});qi++;qi<QZ.length?quizQ():quizEnd()}
+else if(g==='qr')quizStart();
+else if(g==='ta'){var q=tqs[ti],bs=[].slice.call(b.parentNode.querySelectorAll('.gopt'));if(bs[0].disabled)return;bs.forEach(function(x,j){x.disabled=true;if(q[2][j]===q[1])x.classList.add('ok')});if(q[2][+i]===q[1])ts++;else b.classList.add('no');
+var nx=document.createElement('button');nx.className='gbtn';nx.textContent=ti+1<tqs.length?'Next':'See my rank';nx.onclick=function(){ti++;ti<tqs.length?triQ():triEnd()};b.parentNode.appendChild(nx)}
+else if(g==='tr')triStart();else if(g==='sg')stGo(i);else if(g==='sr')stStart()});
 
 /* coming back from another page: return to the same spot (and the same open section) */
 var SYK='ecl-home-y',VK='ecl-view',VPK='ecl-vpy',svT=0;
