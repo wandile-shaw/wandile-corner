@@ -600,7 +600,7 @@ img,video,svg{max-width:100%}
 <div class="vp-body"><p class="vp-lead">Trailers and films from the world of ECLIPSE.</p>
 <div class="vstack">
 <button class="studio-feature" type="button" data-trailer="trailer-volume-one.mp4"><span class="studio-art studio-contain"><img src="volume-one-cover.webp" alt="ECLIPSE Volume One"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Volume One · Trailer</strong><small class="soon">Coming soon</small></span></button>
-<button class="studio-feature" type="button" data-trailer="trailer-christmas.mp4"><span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas special"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Christmas Special · Trailer</strong><small class="soon">Coming soon</small></span></button>
+<button class="studio-feature" type="button" data-trailer="trailer-christmas.mov"><span class="studio-art"><img src="winter-movie.webp" alt="ECLIPSE Christmas special"><span class="play-overlay">&#9654;</span></span><span class="studio-copy"><strong>Christmas Special · Trailer</strong><small class="soon">Coming soon</small></span></button>
 </div></div></div>
 
 <div class="viewpanel" id="vw-specials" aria-hidden="true" role="dialog" aria-modal="true"><div class="vp-bar"><button type="button" data-vback aria-label="Back">&larr;</button><b>Special Editions</b><button type="button" data-aa aria-label="Reading settings">Aa</button></div>
@@ -1021,8 +1021,8 @@ if(t.closest('#lb')){$('lb').classList.remove('open');return}
 var tr=t.closest('[data-trailer]');if(tr){if(tr.classList.contains('ready'))playStudio(tr.getAttribute('data-trailer'));else toast('Coming soon');}
 });
 /* studio trailers: show "Watch trailer" once the video file has been uploaded */
-qa('[data-trailer]').forEach(function(c){var f=c.getAttribute('data-trailer');
-try{fetch(f,{method:'HEAD'}).then(function(r){var ct=r.headers.get('content-type')||'';if(r.ok&&/video/i.test(ct)){c.classList.add('ready');c.querySelector('.soon').textContent='Watch trailer'}}).catch(function(){})}catch(e){}});
+qa('[data-trailer]').forEach(function(c){var f=c.getAttribute('data-trailer'),m=f.match(/\.(\w+)$/),ex=m?m[1]:'',base=f.slice(0,f.length-ex.length),L=[f];[ex.toLowerCase(),ex.toUpperCase()].forEach(function(e){if(L.indexOf(base+e)<0)L.push(base+e)});
+(function next(i){if(i>=L.length)return;try{fetch(L[i],{method:'HEAD'}).then(function(r){var ct=r.headers.get('content-type')||'';if(r.ok&&/video/i.test(ct)){c.setAttribute('data-trailer',L[i]);c.classList.add('ready');c.querySelector('.soon').textContent='Watch trailer'}else next(i+1)}).catch(function(){next(i+1)})}catch(e){}})(0)});
 var modal=$('trailerModal'),full=$('fullTrailer');
 function playStudio(f){full.src=f;full.load();modal.classList.add('open');modal.classList.remove('controls-hidden');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';full.muted=false;full.play().catch(function(){});if(innerWidth<=700&&modal.requestFullscreen){modal.requestFullscreen().catch(function(){})}}
 new MutationObserver(function(){if(!modal.classList.contains('open')&&full.getAttribute('src')!=='trailer.mp4'){full.src='trailer.mp4';var v=document.querySelector('.viewpanel.open');document.body.style.overflow=v?'hidden':''}}).observe(modal,{attributes:true,attributeFilter:['class']});
